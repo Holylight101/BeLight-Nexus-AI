@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="description" content="Belight Nexus AI — The AI Workforce for Modern Businesses. Deploy 13 intelligent AI agents. Free audit. Built in Nigeria, serving the world.">
+<meta property="og:title" content="Belight Nexus AI — The AI Workforce for Modern Businesses">
+<meta property="og:description" content="Deploy 13 intelligent AI agents across every department. Free AI audit. Custom blueprint in 3 minutes.">
+<meta property="og:type" content="website">
+<title>Belight Nexus AI — The AI Workforce for Modern Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{background:#060608;color:#EAE6DB;font-family:'Syne',-apple-system,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+:root{--gold:#F0C040;--gd:#B8922E;--gg:rgba(240,192,64,.1);--gg2:rgba(240,192,64,.05);--black:#060608;--deep:#0E0E14;--sf:#141420;--sf2:#1A1A28;--br:rgba(240,192,64,.14);--br2:rgba(240,192,64,.35);--text:#EAE6DB;--mu:#68645E;--mu2:#98948E;--ok:#3ECF8E;--bl:#5B9CF6;--er:#F87171;--wa:#FBBF24;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(6,6,8,.95);border-bottom:1px solid var(--br);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .3s;}
+.nav.scrolled{background:rgba(6,6,8,.99);}
+.nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
+.nav-logo-mark{width:30px;height:30px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--black);font-weight:900;}
+.nav-logo-txt{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--text);}
+.nav-logo-txt em{font-style:italic;color:var(--gold);}
+.nav-links{display:flex;gap:2px;}
+.nav-link{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);padding:7px 13px;transition:color .2s;border-radius:2px;}
+.nav-link:hover{color:var(--text);background:var(--gg2);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-ghost-nav{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:transparent;border:1px solid var(--br);color:var(--mu2);padding:9px 18px;transition:all .2s;}
+.btn-ghost-nav:hover{border-color:var(--br2);color:var(--gold);}
+.btn-cta-nav{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--black);padding:10px 22px;border:none;font-weight:700;transition:opacity .2s;display:inline-block;}
+.btn-cta-nav:hover{opacity:.88;}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;}
+.ham span{display:block;width:22px;height:2px;background:var(--gold);transition:all .3s;transform-origin:center;}
+.ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mob-menu{display:none;position:fixed;inset:0;z-index:199;background:rgba(6,6,8,.99);flex-direction:column;align-items:center;justify-content:center;gap:22px;}
+.mob-menu.open{display:flex;}
+.mob-link{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--text);transition:color .2s;}
+.mob-link:hover{color:var(--gold);}
+.mob-cta{background:var(--gold);color:var(--black);padding:14px 36px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:none;margin-top:10px;}
+.mob-close{position:absolute;top:20px;right:24px;background:none;border:none;color:var(--mu);font-size:30px;cursor:pointer;line-height:1;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 40px 80px;position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(240,192,64,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(240,192,64,.05) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 90% 80% at 50% 50%,black 20%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 50%,black 20%,transparent 100%);}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(240,192,64,.07) 0%,transparent 60%);pointer-events:none;}
+.hero-inner{position:relative;z-index:1;max-width:960px;}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid var(--br);padding:8px 18px;margin-bottom:36px;background:var(--gg2);animation:fadeUp .8s ease .1s both;}
+.kdot{width:5px;height:5px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,9vw,122px);font-weight:300;line-height:.92;letter-spacing:-.025em;color:#FAFAF8;margin-bottom:8px;animation:fadeUp .9s ease .2s both;}
+.hero-title strong{font-weight:900;display:block;}
+.hero-title em{font-style:italic;color:var(--gold);}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.5vw,42px);font-weight:300;color:var(--mu2);margin-bottom:28px;animation:fadeUp .9s ease .35s both;}
+.hero-sub em{font-style:italic;color:var(--text);}
+.hero-desc{font-size:16px;line-height:1.8;color:var(--mu2);max-width:580px;margin:0 auto 44px;animation:fadeUp .9s ease .5s both;}
+.hero-desc strong{color:var(--text);}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s ease .65s both;}
+.btn-primary{background:var(--gold);color:var(--black);padding:16px 42px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:none;font-weight:700;transition:opacity .25s;display:inline-block;}
+.btn-primary:hover{opacity:.88;}
+.btn-outline{border:1px solid var(--br2);color:var(--text);padding:16px 36px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;transition:all .25s;display:inline-block;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-trust{margin-top:56px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;animation:fadeUp .8s ease .8s both;}
+.trust-item{display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);}
+.trust-div{width:1px;height:14px;background:var(--br);}
+
+/* TICKER */
+.ticker{background:var(--gold);padding:12px 0;overflow:hidden;white-space:nowrap;}
+.ticker-inner{display:inline-flex;animation:ticker 32s linear infinite;}
+.ticker-item{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--black);padding:0 30px;}
+.ticker-item::after{content:'✦';margin-left:30px;opacity:.3;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTIONS */
+section{position:relative;z-index:1;}
+.container{max-width:1120px;margin:0 auto;padding:0 48px;}
+.sec-ey{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.sec-ey::before{content:'';width:18px;height:1px;background:var(--gold);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,62px);font-weight:300;line-height:1.02;color:#FAFAF8;margin-bottom:18px;}
+.sec-title em{font-style:italic;color:var(--gold);}
+.sec-sub{font-size:15px;line-height:1.8;color:var(--mu2);max-width:540px;}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* PROBLEMS */
+.problems{padding:96px 0;background:var(--deep);}
+.prob-hd{text-align:center;margin-bottom:56px;}
+.prob-hd .sec-ey{justify-content:center;}
+.prob-hd .sec-ey::before{display:none;}
+.prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.prob-card{background:var(--sf);border:1px solid var(--br);padding:32px 26px;transition:all .3s;position:relative;overflow:hidden;}
+.prob-card:hover{border-color:var(--br2);background:var(--sf2);transform:translateY(-3px);}
+.prob-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s;}
+.prob-card:hover::after{transform:scaleX(1);}
+.prob-icon{font-size:30px;margin-bottom:18px;}
+.prob-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#FAFAF8;margin-bottom:9px;}
+.prob-desc{font-size:13px;line-height:1.8;color:var(--mu2);}
+.prob-impact{margin-top:16px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);}
+
+/* AGENTS */
+.agents{padding:96px 0;background:var(--black);}
+.agents-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:20px;}
+.ag-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.ag-card{background:var(--sf);border:1px solid var(--br);padding:24px 20px;transition:all .3s;cursor:pointer;display:block;text-decoration:none;position:relative;overflow:hidden;}
+.ag-card:hover{border-color:var(--br2);background:var(--sf2);transform:translateY(-3px);}
+.ag-glow{position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;filter:blur(40px);opacity:.15;transition:opacity .3s;pointer-events:none;}
+.ag-card:hover .ag-glow{opacity:.35;}
+.ag-online{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);}
+.ag-online-dot{width:4px;height:4px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite;}
+.ag-icon{font-size:28px;margin-bottom:14px;}
+.ag-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#FAFAF8;margin-bottom:5px;}
+.ag-role{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.ag-desc{font-size:12px;line-height:1.75;color:var(--mu2);}
+.agents-cta{text-align:center;margin-top:36px;}
+
+/* HOW */
+.hiw{padding:96px 0;background:var(--deep);}
+.hiw-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.hiw-steps{display:flex;flex-direction:column;}
+.hiw-step{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--br);}
+.hiw-step:last-child{border-bottom:none;}
+.hiw-step:hover .hiw-num{background:var(--gold);color:var(--black);border-color:var(--gold);}
+.hiw-num{width:42px;height:42px;border:1px solid var(--br);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--gold);flex-shrink:0;transition:all .3s;}
+.hiw-body{flex:1;}
+.hiw-ttl{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#FAFAF8;margin-bottom:7px;}
+.hiw-txt{font-size:13px;line-height:1.8;color:var(--mu2);}
+.hiw-time{margin-top:7px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);}
+.terminal{background:var(--sf);border:1px solid var(--br);}
+.t-bar{background:var(--sf2);padding:9px 14px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--br);}
+.td{width:10px;height:10px;border-radius:50%;}
+.td1{background:#FF5F56;}.td2{background:#FFBD2E;}.td3{background:#27C93F;}
+.t-ttl{font-family:'Space Mono',monospace;font-size:10px;color:var(--mu);margin:0 auto;}
+.t-body{padding:20px;font-family:'Space Mono',monospace;font-size:11px;line-height:2;}
+.t-line{display:flex;gap:8px;}
+.t-p{color:var(--gold);}
+.t-c{color:var(--ok);}
+.t-out{color:var(--mu2);padding-left:18px;display:block;}
+.t-out.hi{color:var(--text);}
+.t-cursor{display:inline-block;width:7px;height:13px;background:var(--gold);animation:blink .8s step-end infinite;vertical-align:text-bottom;margin-left:2px;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* RESULTS */
+.results{padding:96px 0;background:var(--black);}
+.results-hd{text-align:center;margin-bottom:56px;}
+.results-hd .sec-ey{justify-content:center;}.results-hd .sec-ey::before{display:none;}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:2px;}
+.res-card{background:var(--sf);border:1px solid var(--br);padding:28px 24px;transition:border-color .3s;}
+.res-card:hover{border-color:var(--br2);}
+.res-q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;line-height:1.7;color:var(--text);margin-bottom:18px;position:relative;padding-left:18px;}
+.res-q::before{content:'\201C';position:absolute;left:0;top:-4px;font-size:28px;color:var(--gold);line-height:1;font-style:normal;}
+.res-author{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);}
+.res-author strong{color:var(--gold);display:block;margin-bottom:3px;font-size:10px;}
+.res-metric{margin-top:18px;padding-top:16px;border-top:1px solid var(--br);}
+.res-val{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:4px;}
+.res-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);}
+.nums-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.num-card{background:var(--sf);border:1px solid var(--br);padding:32px 20px;text-align:center;transition:border-color .3s;}
+.num-card:hover{border-color:var(--gold);}
+.num-val{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,60px);font-weight:700;color:var(--gold);line-height:1;margin-bottom:7px;}
+.num-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);}
+
+/* PRICING */
+.pricing{padding:96px 0;background:var(--deep);}
+.pricing-hd{text-align:center;margin-bottom:56px;}
+.pricing-hd .sec-ey{justify-content:center;}.pricing-hd .sec-ey::before{display:none;}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.price-card{background:var(--sf);border:1px solid var(--br);padding:36px 28px;position:relative;transition:border-color .3s;}
+.price-card:hover{border-color:var(--br2);}
+.price-card.feat{background:var(--gold);border-color:var(--gold);}
+.price-card.feat *{color:var(--black)!important;}
+.price-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--black);padding:4px 14px;font-weight:700;white-space:nowrap;}
+.price-card.feat .price-badge{background:var(--black);color:var(--gold);}
+.price-tier{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin-bottom:10px;}
+.price-val{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:4px;}
+.price-card.feat .price-val{color:var(--black);}
+.price-per{font-family:'Space Mono',monospace;font-size:10px;color:var(--mu);letter-spacing:.1em;margin-bottom:16px;}
+.price-desc{font-size:13px;line-height:1.7;color:var(--mu2);margin-bottom:20px;}
+.price-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:28px;}
+.price-list li{font-size:13px;color:var(--text);display:flex;gap:8px;line-height:1.5;align-items:flex-start;}
+.price-list li::before{content:'✓';color:var(--gold);font-family:'Space Mono',monospace;font-size:10px;margin-top:2px;flex-shrink:0;}
+.price-card.feat .price-list li::before{color:var(--black);}
+.btn-price{width:100%;padding:13px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all .25s;display:block;text-align:center;text-decoration:none;}
+.btn-price.out{background:transparent;border:1px solid var(--br2);color:var(--text);}
+.btn-price.out:hover{border-color:var(--gold);color:var(--gold);}
+.btn-price.solid{background:var(--gold);color:var(--black);border:none;}
+.btn-price.solid:hover{opacity:.88;}
+.btn-price.dark{background:var(--black);color:var(--gold);border:none;}
+.btn-price.dark:hover{background:#0E0E14;}
+
+/* FAQ */
+.faq{padding:96px 0;background:var(--black);}
+.faq-inner{display:grid;grid-template-columns:1fr 1.8fr;gap:72px;align-items:start;}
+.faq-list{display:flex;flex-direction:column;gap:2px;}
+.faq-item{background:var(--sf);border:1px solid var(--br);overflow:hidden;}
+.faq-q{padding:18px 22px;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:color .2s;user-select:none;}
+.faq-q:hover{color:var(--gold);}
+.faq-ico{font-size:16px;color:var(--gold);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-ico{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-a-in{padding:0 22px 18px;font-size:13px;line-height:1.8;color:var(--mu2);}
+.faq-a-in a{color:var(--gold);text-decoration:underline;}
+
+/* ABOUT */
+.about{padding:96px 0;background:var(--deep);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.founder-card{background:var(--sf);border:1px solid var(--br2);padding:36px;}
+.founder-av{width:64px;height:64px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--black);margin-bottom:18px;}
+.founder-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.founder-title{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.founder-bio{font-size:13px;line-height:1.85;color:var(--mu2);}
+.founder-bio strong{color:var(--text);}
+.founder-contact{margin-top:16px;font-family:'Space Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.06em;}
+.about-vals{display:flex;flex-direction:column;gap:8px;margin-top:20px;}
+.about-val{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mu2);}
+.about-val::before{content:'◆';color:var(--gold);font-size:8px;flex-shrink:0;}
+
+/* CTA */
+.cta-section{padding:110px 40px;background:var(--gold);text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(255,255,255,.1) 0%,transparent 70%);pointer-events:none;}
+.cta-inner{position:relative;z-index:1;}
+.cta-ey{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(0,0,0,.5);margin-bottom:18px;}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,8vw,92px);font-weight:300;line-height:.92;color:var(--black);margin-bottom:20px;}
+.cta-title em{font-style:italic;}
+.cta-sub{font-size:16px;line-height:1.7;color:rgba(0,0,0,.6);max-width:480px;margin:0 auto 40px;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-dark{background:var(--black);color:var(--gold);padding:16px 40px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:none;font-weight:700;transition:background .2s;display:inline-block;}
+.btn-dark:hover{background:#0E0E14;}
+.btn-out-dark{background:transparent;border:2px solid rgba(0,0,0,.25);color:rgba(0,0,0,.7);padding:16px 36px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:all .2s;display:inline-block;}
+.btn-out-dark:hover{border-color:rgba(0,0,0,.5);color:var(--black);}
+.cta-email{margin-top:20px;font-family:'Space Mono',monospace;font-size:11px;color:rgba(0,0,0,.5);letter-spacing:.08em;}
+.cta-email a{color:var(--black);font-weight:700;text-decoration:underline;}
+
+/* FOOTER */
+footer{background:var(--deep);border-top:1px solid var(--br);padding:56px 0 0;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.foot-logo{display:flex;align-items:center;gap:8px;margin-bottom:14px;text-decoration:none;}
+.foot-logo-mark{width:26px;height:26px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--black);font-weight:900;}
+.foot-logo-txt{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--text);}
+.foot-logo-txt em{font-style:italic;color:var(--gold);}
+.foot-desc{font-size:13px;line-height:1.8;color:var(--mu);max-width:230px;margin-bottom:18px;}
+.foot-social{display:flex;gap:8px;}
+.foot-social a{width:30px;height:30px;border:1px solid var(--br);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mu);transition:all .2s;}
+.foot-social a:hover{border-color:var(--gold);color:var(--gold);}
+.foot-col h4{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.foot-col ul li a{font-size:13px;color:var(--mu);transition:color .2s;}
+.foot-col ul li a:hover{color:var(--text);}
+.foot-bottom{padding:18px 0;border-top:1px solid var(--br);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.foot-bottom p{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);}
+.gold{color:var(--gold);}
+
+/* CHAT FAB */
+.chat-fab{position:fixed;bottom:24px;right:20px;z-index:1000;}
+.chat-btn{width:56px;height:56px;border-radius:50%;background:var(--gold);border:none;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 24px rgba(240,192,64,.35);transition:all .3s;cursor:pointer;position:relative;}
+.chat-btn:hover{transform:scale(1.08);}
+.chat-pulse{position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(240,192,64,.35);animation:cp 2.5s ease-in-out infinite;}
+@keyframes cp{0%,100%{transform:scale(1);opacity:.6;}50%{transform:scale(1.18);opacity:0;}}
+.chat-notif{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:#F87171;color:#fff;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--black);}
+.chat-win{position:fixed;z-index:999;background:var(--sf);border:1px solid var(--br2);box-shadow:0 16px 48px rgba(0,0,0,.6);display:none;flex-direction:column;animation:slideUp .3s ease;overflow:hidden;bottom:88px;right:20px;width:340px;max-height:500px;}
+.chat-win.open{display:flex;}
+@media(max-width:480px){.chat-win{bottom:0;right:0;left:0;width:100%;max-height:75vh;border-radius:16px 16px 0 0;border-bottom:none;}.chat-fab{bottom:16px;right:16px;}}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.cw-hd{background:var(--gold);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;}
+.cw-hd-l{display:flex;align-items:center;gap:9px;}
+.cw-av{width:34px;height:34px;border-radius:50%;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--gold);}
+.cw-name{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--black);}
+.cw-status{font-size:10px;color:rgba(0,0,0,.6);}
+.cw-close{background:none;border:none;color:rgba(0,0,0,.5);font-size:20px;cursor:pointer;padding:0;line-height:1;}
+.cw-close:hover{color:var(--black);}
+.cw-msgs{padding:14px;display:flex;flex-direction:column;gap:10px;min-height:140px;max-height:260px;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;}
+@media(max-width:480px){.cw-msgs{max-height:calc(75vh - 180px);}}
+.cw-msg{max-width:86%;font-size:13px;line-height:1.65;padding:9px 13px;}
+.cw-msg.bot{background:var(--sf2);border:1px solid var(--br);color:var(--text);align-self:flex-start;animation:msgIn .3s ease;}
+.cw-msg.user{background:var(--gold);color:var(--black);align-self:flex-end;font-weight:600;}
+@keyframes msgIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.cw-typing{display:flex;gap:4px;padding:3px 0;}
+.cw-td{width:6px;height:6px;border-radius:50%;background:var(--mu2);animation:tb 1.2s ease-in-out infinite;}
+.cw-td:nth-child(2){animation-delay:.2s;}.cw-td:nth-child(3){animation-delay:.4s;}
+@keyframes tb{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.cw-quick{padding:0 12px 10px;display:flex;gap:5px;flex-wrap:wrap;}
+.cw-qbtn{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--br);background:transparent;color:var(--mu2);padding:5px 9px;cursor:pointer;transition:all .2s;}
+.cw-qbtn:hover{border-color:var(--gold);color:var(--gold);}
+.cw-inp-row{padding:10px;border-top:1px solid var(--br);display:flex;gap:7px;}
+.cw-inp{flex:1;background:var(--sf2);border:1px solid var(--br);color:var(--text);font-family:'Syne',sans-serif;font-size:16px;padding:9px 11px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+@media(min-width:481px){.cw-inp{font-size:13px;}}
+.cw-inp:focus{border-color:var(--br2);}
+.cw-inp::placeholder{color:var(--mu);}
+.cw-send{background:var(--gold);border:none;color:var(--black);padding:9px 15px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;transition:opacity .2s;}
+.cw-send:hover{opacity:.85;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--br);}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+@media(max-width:1024px){.nav{padding:0 28px;}.container{padding:0 28px;}.ag-grid{grid-template-columns:repeat(2,1fr);}.hiw-grid{grid-template-columns:1fr;gap:40px;}.about-grid{grid-template-columns:1fr;gap:36px;}.foot-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links,.btn-ghost-nav{display:none;}.ham{display:flex;}.section{padding:64px 0;}.container{padding:0 20px;}.prob-grid,.res-grid,.price-grid,.nums-row{grid-template-columns:1fr;}.hero{padding:92px 20px 56px;}.hero-trust{flex-direction:column;gap:10px;}.trust-div{display:none;}.hero-btns{flex-direction:column;align-items:center;}.btn-primary,.btn-outline{width:100%;max-width:300px;text-align:center;}.faq-inner{grid-template-columns:1fr;}.cta-section{padding:72px 20px;}.cta-btns{flex-direction:column;align-items:center;}.foot-grid{grid-template-columns:1fr;}.foot-bottom{flex-direction:column;gap:8px;text-align:center;}}
+@media(max-width:480px){.hero-title{font-size:clamp(42px,13vw,74px);}}
+</style>
+</head>
+<body>
+<div class="mob-menu" id="mob-menu">
+  <button class="mob-close" onclick="closeMob()">✕</button>
+  <a href="#problems" class="mob-link" onclick="closeMob()">What We Solve</a>
+  <a href="#agents" class="mob-link" onclick="closeMob()">AI Agents</a>
+  <a href="#hiw" class="mob-link" onclick="closeMob()">How It Works</a>
+  <a href="#pricing" class="mob-link" onclick="closeMob()">Pricing</a>
+  <a href="#about" class="mob-link" onclick="closeMob()">About</a>
+  <a href="auth.html"><button class="mob-cta">Get Free AI Audit</button></a>
+</div>
+
+<nav class="nav" id="main-nav">
+  <a href="marketing.html" class="nav-logo"><div class="nav-logo-mark">✦</div><div class="nav-logo-txt">Belight <em>Nexus</em></div></a>
+  <div class="nav-links">
+    <a href="#problems" class="nav-link">What We Solve</a>
+    <a href="#agents" class="nav-link">AI Agents</a>
+    <a href="#hiw" class="nav-link">How It Works</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#about" class="nav-link">About</a>
+  </div>
+  <div class="nav-right">
+    <a href="auth.html"><button class="btn-ghost-nav">Sign In</button></a>
+    <a href="auth.html"><button class="btn-cta-nav">Free Audit ✦</button></a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div><div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-kicker"><div class="kdot"></div>AI Workforce Platform · Built in Nigeria · Serving the World</div>
+    <h1 class="hero-title">The AI<br><em>Workforce</em><strong>for Business.</strong></h1>
+    <p class="hero-sub">Deploy <em>13 intelligent agents</em> across every department.</p>
+    <p class="hero-desc"><strong>Belight Nexus AI</strong> is the operating system for modern businesses — a centralised AI platform where companies automate operations, solve problems, and deploy intelligent agents 24/7.</p>
+    <div class="hero-btns">
+      <a href="auth.html"><button class="btn-primary">✦ Get Free AI Audit</button></a>
+      <a href="agents.html"><button class="btn-outline">Explore AI Agents</button></a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">🔒 Cloud-secured auth</div>
+      <div class="trust-div"></div>
+      <div class="trust-item">⚡ 3-min free audit</div>
+      <div class="trust-div"></div>
+      <div class="trust-item">🌍 Works globally</div>
+      <div class="trust-div"></div>
+      <div class="trust-item">🤝 No credit card</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">13 AI Agents</span><span class="ticker-item">Customer Service Automation</span><span class="ticker-item">Sales Intelligence</span><span class="ticker-item">Workflow Automation</span><span class="ticker-item">Business Analytics</span><span class="ticker-item">WhatsApp AI</span><span class="ticker-item">HR Automation</span><span class="ticker-item">Built in Nigeria</span>
+    <span class="ticker-item">13 AI Agents</span><span class="ticker-item">Customer Service Automation</span><span class="ticker-item">Sales Intelligence</span><span class="ticker-item">Workflow Automation</span><span class="ticker-item">Business Analytics</span><span class="ticker-item">WhatsApp AI</span><span class="ticker-item">HR Automation</span><span class="ticker-item">Built in Nigeria</span>
+  </div>
+</div>
+
+<section class="problems" id="problems">
+  <div class="container">
+    <div class="prob-hd reveal"><p class="sec-ey">What We Solve</p><h2 class="sec-title">Every business has problems.<br><em>AI solves them faster.</em></h2><p class="sec-sub" style="margin:0 auto">We eliminate the operational bottlenecks costing your business the most time, money, and competitive advantage.</p></div>
+    <div class="prob-grid reveal">
+      <div class="prob-card"><div class="prob-icon">💬</div><h3 class="prob-title">Customer Service Overload</h3><p class="prob-desc">500+ messages a day, 4-hour response times, frustrated customers. Belight's Support AI handles 80–95% of inquiries automatically — every channel, 24/7.</p><p class="prob-impact">↑ 10x message capacity · Zero extra staff</p></div>
+      <div class="prob-card"><div class="prob-icon">⚙️</div><h3 class="prob-title">Manual Workflow Bottlenecks</h3><p class="prob-desc">Your team is doing in 3 hours what AI does in 3 seconds. Data entry, reports, scheduling — Belight automates the repetitive work so your people focus on growth.</p><p class="prob-impact">↑ 80% reduction in manual processing</p></div>
+      <div class="prob-card"><div class="prob-icon">📈</div><h3 class="prob-title">Sales That Won't Scale</h3><p class="prob-desc">Leads going cold. Follow-ups missed. Pipeline unclear. Belight's Sales AI qualifies leads, follows up intelligently, and surfaces opportunities before they disappear.</p><p class="prob-impact">↑ 3× lead conversion on average</p></div>
+      <div class="prob-card"><div class="prob-icon">📊</div><h3 class="prob-title">Blind Business Decisions</h3><p class="prob-desc">Making decisions without clear data. Reports take 3 days. Insights arrive too late. Belight's Analytics AI shows you exactly what's happening in real time.</p><p class="prob-impact">↑ Reports: 3 days → 20 minutes</p></div>
+      <div class="prob-card"><div class="prob-icon">👥</div><h3 class="prob-title">Team & Operations Chaos</h3><p class="prob-desc">Missed deadlines. Communication silos. Projects off-track. Project Manager AI keeps every task visible, every deadline respected, every team member aligned.</p><p class="prob-impact">↑ 40% faster project delivery</p></div>
+      <div class="prob-card"><div class="prob-icon">🌍</div><h3 class="prob-title">Your Unique Challenge</h3><p class="prob-desc">Your problem is specific. That's fine — Belight Nexus was built for that. Our free AI audit diagnoses your situation and designs a solution built only for you.</p><p class="prob-impact">→ Free audit · Custom blueprint · 3 minutes</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="agents" id="agents">
+  <div class="container">
+    <div class="agents-hd reveal">
+      <div><p class="sec-ey">The AI Workforce</p><h2 class="sec-title">13 Agents. Every department.<br><em>Always on.</em></h2><p class="sec-sub">Each agent is purpose-built for a specific business function — working 24 hours a day.</p></div>
+      <a href="agents.html"><button class="btn-outline" style="flex-shrink:0">View All 13 →</button></a>
+    </div>
+    <div class="ag-grid reveal">
+      <a href="agents.html" class="ag-card"><div class="ag-glow" style="background:#60A5FA"></div><div class="ag-online"><div class="ag-online-dot"></div>Online</div><div class="ag-icon">💬</div><div class="ag-name">Support AI</div><div class="ag-role">Customer Service Agent</div><div class="ag-desc">Handles 80–95% of customer inquiries automatically across WhatsApp, email, chat — in any language.</div></a>
+      <a href="agents.html" class="ag-card"><div class="ag-glow" style="background:#4ADE80"></div><div class="ag-online"><div class="ag-online-dot"></div>Online</div><div class="ag-icon">📈</div><div class="ag-name">Sales AI</div><div class="ag-role">Sales & Revenue Agent</div><div class="ag-desc">Qualifies leads, sends intelligent follow-ups, manages your pipeline, and surfaces hot opportunities.</div></a>
+      <a href="agents.html" class="ag-card"><div class="ag-glow" style="background:#F472B6"></div><div class="ag-online"><div class="ag-online-dot"></div>Online</div><div class="ag-icon">📢</div><div class="ag-name">Marketing AI</div><div class="ag-role">Marketing Automation Agent</div><div class="ag-desc">Creates campaigns, writes content, segments audiences — your full marketing team in one agent.</div></a>
+      <a href="agents.html" class="ag-card"><div class="ag-glow" style="background:#A78BFA"></div><div class="ag-online"><div class="ag-online-dot"></div>Online</div><div class="ag-icon">👥</div><div class="ag-name">HR AI</div><div class="ag-role">Human Resources Agent</div><div class="ag-desc">Screens candidates, runs onboarding, answers policy questions — all automatically and professionally.</div></a>
+      <a href="agents.html" class="ag-card"><div class="ag-glow" style="background:#34D399"></div><div class="ag-online"><div class="ag-online-dot"></div>Online</div><div class="ag-icon">💰</div><div class="ag-name">Finance AI</div><div class="ag-role">Financial Intelligence Agent</div><div class="ag-desc">Monitors cash flow, flags anomalies, generates reports — real-time financial visibility.</div></a>
+      <a href="agents.html" class="ag-card"><div class="ag-glow" style="background:#60A5FA"></div><div class="ag-online"><div class="ag-online-dot"></div>Online</div><div class="ag-icon">📊</div><div class="ag-name">Analytics AI</div><div class="ag-role">Business Intelligence Agent</div><div class="ag-desc">Turns your data into plain-language insights. Surfaces what's working and exactly what to do next.</div></a>
+      <a href="agents.html" class="ag-card"><div class="ag-glow" style="background:#4ADE80"></div><div class="ag-online"><div class="ag-online-dot"></div>Online</div><div class="ag-icon">💚</div><div class="ag-name">WhatsApp AI</div><div class="ag-role">WhatsApp Business Agent</div><div class="ag-desc">Runs your WhatsApp Business automatically — replies, bookings, bulk messaging. 10× more conversations.</div></a>
+      <a href="agents.html" class="ag-card" style="border-style:dashed;opacity:.55;display:flex;align-items:center;justify-content:center;text-align:center;min-height:200px;"><div><div style="font-size:26px;margin-bottom:10px">+6</div><div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)">More agents<br>available now</div><div style="margin-top:12px;font-family:'Space Mono',monospace;font-size:9px;color:var(--gold)">View all →</div></div></a>
+    </div>
+    <div class="agents-cta reveal"><a href="auth.html"><button class="btn-primary">Deploy Your First Agent Free →</button></a></div>
+  </div>
+</section>
+
+<section class="hiw" id="hiw">
+  <div class="container">
+    <div class="hiw-grid">
+      <div class="reveal">
+        <p class="sec-ey">How It Works</p>
+        <h2 class="sec-title">From problem to <em>solution</em> in 4 steps.</h2>
+        <div class="hiw-steps">
+          <div class="hiw-step"><div class="hiw-num">01</div><div class="hiw-body"><h3 class="hiw-ttl">Free AI Audit</h3><p class="hiw-txt">Answer 5 questions about your business. Belight Agent builds a custom AI blueprint specific to your company.</p><p class="hiw-time">3 minutes · Free · No credit card</p></div></div>
+          <div class="hiw-step"><div class="hiw-num">02</div><div class="hiw-body"><h3 class="hiw-ttl">Strategy Call with Idris</h3><p class="hiw-txt">Review your blueprint together in a free 30-minute call. Confirm scope, timeline, which agents solve your problem.</p><p class="hiw-time">30 minutes · Free · No obligation</p></div></div>
+          <div class="hiw-step"><div class="hiw-num">03</div><div class="hiw-body"><h3 class="hiw-ttl">We Build Your AI System</h3><p class="hiw-txt">Belight configures and deploys your custom AI agents — integrated with your existing tools, trained on your context.</p><p class="hiw-time">8–14 weeks · Full deployment</p></div></div>
+          <div class="hiw-step"><div class="hiw-num">04</div><div class="hiw-body"><h3 class="hiw-ttl">AI Goes Live — Results Follow</h3><p class="hiw-txt">Your agents go live. Measurable results within 4 weeks. Ongoing support always included.</p><p class="hiw-time">Results in weeks · Ongoing support</p></div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="terminal">
+          <div class="t-bar"><div class="td td1"></div><div class="td td2"></div><div class="td td3"></div><span class="t-ttl">belight-nexus — support-ai</span></div>
+          <div class="t-body">
+            <div class="t-line"><span class="t-p">nexus &gt;</span><span class="t-c">audit --company "Zenith Logistics"</span></div>
+            <span class="t-out">✦ Analysing business context...</span>
+            <span class="t-out">✦ Root cause: 800 WhatsApp msgs/day</span>
+            <span class="t-out hi">◆ Blueprint: Support Intelligence System</span><br>
+            <div class="t-line"><span class="t-p">nexus &gt;</span><span class="t-c">deploy --agent support-ai</span></div>
+            <span class="t-out">✦ Configuring WhatsApp integration...</span>
+            <span class="t-out">✦ Training on company knowledge base...</span>
+            <span class="t-out hi">✓ Support AI live — handling 847 msgs/day</span><br>
+            <div class="t-line"><span class="t-p">nexus &gt;</span><span class="t-c">status</span></div>
+            <span class="t-out hi">● Online · 91% auto-resolved · 8s response</span>
+            <span class="t-out" style="color:#3ECF8E">  Revenue recovered: +$12,400/month ✦</span>
+            <div class="t-line" style="margin-top:8px"><span class="t-p">nexus &gt;</span><span class="t-cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="results" id="results">
+  <div class="container">
+    <div class="results-hd reveal"><p class="sec-ey">Real Results</p><h2 class="sec-title">What happens when AI is<br>done <em>properly.</em></h2></div>
+    <div class="res-grid reveal">
+      <div class="res-card"><p class="res-q">We were drowning in 800 customer messages a day. Belight deployed an AI that now handles 91% automatically. Our team can finally focus on relationships.</p><div class="res-author"><strong>Chidi Okafor</strong>CEO · Lagos E-commerce Brand</div><div class="res-metric"><div class="res-val">91%</div><div class="res-lbl">Automated customer response rate</div></div></div>
+      <div class="res-card"><p class="res-q">Our sales team spent 60% of their time on admin. After Belight built our Sales AI, that dropped to under 10%. We closed 40% more deals in Q1.</p><div class="res-author"><strong>Fatima Bello</strong>Founder · B2B Fintech Startup</div><div class="res-metric"><div class="res-val">40%</div><div class="res-lbl">More deals closed, same team</div></div></div>
+      <div class="res-card"><p class="res-q">Board reports that took 3 days now take 20 minutes. The Analytics AI pulls data, formats insights, and flags anomalies. I don't know how we managed before.</p><div class="res-author"><strong>Emmanuel Okoro</strong>COO · Logistics Company</div><div class="res-metric"><div class="res-val">3 days</div><div class="res-lbl">→ 20 minutes for full reports</div></div></div>
+    </div>
+    <div class="nums-row reveal">
+      <div class="num-card"><div class="num-val">80%</div><div class="num-lbl">Avg reduction in manual work</div></div>
+      <div class="num-card"><div class="num-val">3×</div><div class="num-lbl">Average team output increase</div></div>
+      <div class="num-card"><div class="num-val">12wk</div><div class="num-lbl">Average full deployment</div></div>
+      <div class="num-card"><div class="num-val">24/7</div><div class="num-lbl">AI agents never stop</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="pricing-hd reveal"><p class="sec-ey">Pricing</p><h2 class="sec-title">Simple. Honest. <em>Results-first.</em></h2><p class="sec-sub" style="margin:0 auto">Start free. Scale as you grow. No hidden fees, no long contracts.</p></div>
+    <div class="price-grid reveal">
+      <div class="price-card"><div class="price-tier">Starter</div><div class="price-val">Free</div><div class="price-per">AI Audit + Blueprint + Agent Chat</div><p class="price-desc">Perfect for discovering what AI can do before committing anything.</p><ul class="price-list"><li>Complete Free AI Business Audit</li><li>Custom AI solution blueprint</li><li>Belight Agent chat access</li><li>Free 30-min strategy call</li><li>No credit card required</li></ul><a href="auth.html"><button class="btn-price out">Start Free →</button></a></div>
+      <div class="price-card feat"><div class="price-badge">Most Popular</div><div class="price-tier">Professional</div><div class="price-val">$500</div><div class="price-per">per month · cancel anytime</div><p class="price-desc">Full platform with one dedicated AI agent solving your core challenge.</p><ul class="price-list"><li>1 dedicated AI agent — fully configured</li><li>BelightOS dashboard access</li><li>All integrations (WhatsApp, Slack etc.)</li><li>Monthly strategy review call</li><li>Email + chat support</li></ul><a href="auth.html"><button class="btn-price dark">Get Started →</button></a></div>
+      <div class="price-card"><div class="price-tier">Enterprise</div><div class="price-val">Custom</div><div class="price-per">tailored to your scale</div><p class="price-desc">Multiple agents, deep integrations, dedicated engineer. Full AI transformation.</p><ul class="price-list"><li>Multiple custom AI agents</li><li>Full BelightOS deployment</li><li>All 13 agents available</li><li>Dedicated engineer</li><li>Priority support — 2hr response</li></ul><a href="mailto:adeyinka846@gmail.com?subject=Belight Nexus Enterprise"><button class="btn-price out">Contact Idris →</button></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-inner">
+      <div class="reveal"><p class="sec-ey">FAQ</p><h2 class="sec-title">Questions we <em>always</em> get.</h2><p class="sec-sub">Still have questions? Email <a href="mailto:adeyinka846@gmail.com" style="color:var(--gold)">adeyinka846@gmail.com</a></p></div>
+      <div class="faq-list reveal">
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)" tabindex="0">Do I need to understand AI to use Belight Nexus?<span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-a-in">Not at all. You describe your business problem in plain language. We handle everything technical. You see the results.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)" tabindex="0">How long until I see real results?<span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-a-in">Most clients see measurable results within 4 weeks of deployment. Full deployment takes 8–14 weeks. Ongoing support is always included.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)" tabindex="0">Is my company data safe?<span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-a-in">Yes. Your data is encrypted, never shared or sold. We use enterprise-grade Supabase security. We're happy to sign an NDA before any work begins.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)" tabindex="0">Can Belight integrate with tools I already use?<span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-a-in">Yes. Belight integrates with WhatsApp Business, Slack, Telegram, Gmail, Google Drive, Salesforce, Notion, and many more. We connect to your existing stack.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)" tabindex="0">I'm a small business — is this for me?<span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-a-in">Absolutely. Our biggest wins come from 5–20 person teams. AI levels the playing field. <a href="auth.html">Start with the free audit →</a></div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)" tabindex="0">Is Belight only for Nigerian businesses?<span class="faq-ico">+</span></div><div class="faq-a"><div class="faq-a-in">No. Built in Nigeria, serving globally. Our agents support 50+ languages and work in any country, timezone, or currency.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="sec-ey">About</p>
+        <h2 class="sec-title">Built to be the <em>greatest AI company</em> ever made.</h2>
+        <div style="font-size:15px;line-height:1.9;color:var(--mu2);margin-bottom:18px"><p style="margin-bottom:14px">Belight Nexus AI was founded with a single mission: <strong style="color:var(--text)">to become the AI operating system for modern businesses worldwide</strong> — starting from Nigeria, scaling to the world.</p><p>Every product we build, every client we serve, every line of code — it's part of a <strong style="color:var(--text)">100-year vision</strong> to make AI genuinely useful for businesses everywhere.</p></div>
+        <div class="about-vals">
+          <div class="about-val">Professional at every scale — startup to enterprise</div>
+          <div class="about-val">Build for centuries, act for today</div>
+          <div class="about-val">Real business value over impressive demos</div>
+          <div class="about-val">Global ambition, African roots</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="founder-card">
+          <div class="founder-av">IA</div>
+          <div class="founder-name">Idris Adeyinka Aderemi</div>
+          <div class="founder-title">Founder & CEO — Belight Nexus AI</div>
+          <p class="founder-bio">Idris built Belight Nexus AI from a conviction that <strong>businesses everywhere deserve access to intelligent AI systems</strong> — not just Silicon Valley companies with million-dollar budgets.<br><br>Starting from Nigeria, he has architected an AI platform combining the power of Claude, BelightOS, and 13 specialised agents into one professional, accessible platform any business can deploy.<br><br>He personally reviews every audit, every client inquiry, and every feedback submission.</p>
+          <div class="founder-contact">adeyinka846@gmail.com · Open to early clients & partners</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <p class="cta-ey">Free. No Credit Card. 3 Minutes.</p>
+    <h2 class="cta-title">Your AI workforce<br>starts <em>now.</em></h2>
+    <p class="cta-sub">Answer 5 questions. Get a custom AI blueprint built specifically for your business. No pressure, no commitment.</p>
+    <div class="cta-btns">
+      <a href="auth.html"><button class="btn-dark">✦ Get Free AI Audit</button></a>
+      <a href="mailto:adeyinka846@gmail.com?subject=Belight Nexus — Let's Talk"><button class="btn-out-dark">Email Idris Directly</button></a>
+    </div>
+    <p class="cta-email">Or reach Idris directly: <a href="mailto:adeyinka846@gmail.com">adeyinka846@gmail.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="marketing.html" class="foot-logo"><div class="foot-logo-mark">✦</div><div class="foot-logo-txt">Belight <em>Nexus</em> AI</div></a>
+        <p class="foot-desc">The AI Workforce for Modern Businesses. Deploy intelligent agents across every department. Built in Nigeria. Serving the world.</p>
+        <div class="foot-social">
+          <a href="mailto:adeyinka846@gmail.com" aria-label="Email">✉</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+      <div class="foot-col"><h4>AI Agents</h4><ul><li><a href="agents.html">Support AI</a></li><li><a href="agents.html">Sales AI</a></li><li><a href="agents.html">Marketing AI</a></li><li><a href="agents.html">HR AI</a></li><li><a href="agents.html">View All 13 →</a></li></ul></div>
+      <div class="foot-col"><h4>Platform</h4><ul><li><a href="auth.html">Free AI Audit</a></li><li><a href="auth.html">Dashboard</a></li><li><a href="agent.html">Agent Chat</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div class="foot-col"><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="auth.html">Sign In</a></li><li><a href="mailto:adeyinka846@gmail.com">Contact Idris</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2025 <span class="gold">Belight Nexus AI</span>. All rights reserved. · Idris Adeyinka Aderemi</p>
+      <p>Illuminate · Automate · <span class="gold">Dominate</span></p>
+    </div>
+  </div>
+</footer>
+
+<div class="chat-fab">
+  <div class="chat-win" id="chat-win" role="dialog" aria-modal="true" aria-label="Chat with Belight Nexus AI">
+    <div class="cw-hd"><div class="cw-hd-l"><div class="cw-av">✦</div><div><div class="cw-name">Belight Nexus AI</div><div class="cw-status">● Online — Replies instantly</div></div></div><button class="cw-close" onclick="toggleChat()">✕</button></div>
+    <div class="cw-msgs" id="cw-msgs" aria-live="polite"></div>
+    <div class="cw-quick" id="cw-quick">
+      <button class="cw-qbtn" onclick="qChat(this)">What is Belight Nexus?</button>
+      <button class="cw-qbtn" onclick="qChat(this)">How much does it cost?</button>
+      <button class="cw-qbtn" onclick="qChat(this)">I need help urgently</button>
+      <button class="cw-qbtn" onclick="qChat(this)">Book a call with Idris</button>
+    </div>
+    <div class="cw-inp-row">
+      <input class="cw-inp" id="cw-inp" type="text" placeholder="Ask anything..." aria-label="Chat message" maxlength="400">
+      <button class="cw-send" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+  <button class="chat-btn" id="chat-toggle" onclick="toggleChat()" aria-label="Open chat" aria-expanded="false">
+    <div class="chat-pulse"></div>
+    <div class="chat-notif" id="chat-notif">1</div>
+    💬
+  </button>
+</div>
+
+<script>
+window.addEventListener('scroll',function(){document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>60);},{passive:true});
+var ham=document.getElementById('ham'),mob=document.getElementById('mob-menu');
+ham.addEventListener('click',function(){var o=mob.classList.toggle('open');ham.classList.toggle('open');ham.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':'';});
+function closeMob(){mob.classList.remove('open');ham.classList.remove('open');ham.setAttribute('aria-expanded','false');document.body.style.overflow='';}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=this.getAttribute('href').slice(1);var el=document.getElementById(id);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});closeMob();}});});
+if('IntersectionObserver' in window){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('visible');},i*80);obs.unobserve(e.target);}});},{threshold:.08});document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('visible');});}
+function toggleFaq(el){var item=el.parentElement;var was=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});if(!was)item.classList.add('open');}
+document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleFaq(this);}});});
+var chatOpen=false,chatHistory=[],chatBusy=false;
+var CHAT_SYS='You are the Belight Nexus AI assistant for Belight Nexus AI, founded by Idris Adeyinka Aderemi (adeyinka846@gmail.com) in Nigeria.\n\nBelight Nexus AI: "The AI Workforce for Modern Businesses." 13 AI agents for every department. Free AI Business Audit — custom blueprint in 3 minutes. Pricing: Free (audit+blueprint), $500/month (Professional), Enterprise (custom). Platform: belightnexusai.netlify.app\n\nYour job: Answer questions warmly and professionally. Keep replies SHORT — 2-3 sentences max. Guide urgent clients to the free audit or to email adeyinka846@gmail.com.';
+function toggleChat(){chatOpen=!chatOpen;var win=document.getElementById('chat-win'),btn=document.getElementById('chat-toggle');win.classList.toggle('open',chatOpen);btn.setAttribute('aria-expanded',chatOpen?'true':'false');document.getElementById('chat-notif').style.display=chatOpen?'none':'flex';if(chatOpen&&chatHistory.length===0){setTimeout(function(){addMsg('bot','👋 Hi! I\'m Belight Nexus AI. How can I help you today?');},400);}if(chatOpen)setTimeout(function(){var i=document.getElementById('cw-inp');if(i)i.focus();},500);}
+function addMsg(role,text){var msgs=document.getElementById('cw-msgs');var div=document.createElement('div');div.className='cw-msg '+role;div.textContent=text;msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;if(role==='user')chatHistory.push({role:'user',content:text});else chatHistory.push({role:'assistant',content:text});}
+function addTyping(){var msgs=document.getElementById('cw-msgs');var div=document.createElement('div');div.className='cw-msg bot';div.id='cw-typing';div.innerHTML='<div class="cw-typing"><div class="cw-td"></div><div class="cw-td"></div><div class="cw-td"></div></div>';msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;}
+function removeTyping(){var t=document.getElementById('cw-typing');if(t)t.remove();}
+
+// ── BELIGHT NEXUS AI — Universal AI Call Handler ─────────────────────────────
+// Handles all AI API calls through /api/claude proxy
+// Works with Qwen, Anthropic, or OpenAI — whichever key is configured
+async function belightAI(messages, system, maxTokens) {
+  try {
+    var res = await fetch('/api/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: messages,
+        system: system || null,
+        max_tokens: maxTokens || 1000
+      })
+    });
+
+    var data = await res.json();
+
+    if(!res.ok || data.error) {
+      // Handle specific error codes
+      if(data.code === 'NO_API_KEY') {
+        return { error: 'setup', message: 'AI service needs setup. Add QWEN_API_KEY to Netlify Environment Variables. Get it free at dashscope.aliyun.com' };
+      }
+      if(data.code === 'INVALID_KEY') {
+        return { error: 'key', message: 'Invalid API key. Check your ' + (data.provider||'AI') + ' key in Netlify Environment Variables.' };
+      }
+      if(data.code === 'RATE_LIMIT') {
+        return { error: 'rate', message: 'Too many requests. Please wait a moment and try again.' };
+      }
+      if(data.code === 'NETWORK_ERROR') {
+        return { error: 'network', message: 'Connection failed. Check your internet and try again.' };
+      }
+      return { error: 'api', message: data.error || 'AI service temporarily unavailable. Please try again.' };
+    }
+
+    // Extract text from response (works with Qwen, Anthropic, OpenAI normalised format)
+    var text = '';
+    if(data.content && Array.isArray(data.content)) {
+      var textBlock = data.content.find(function(c){ return c.type === 'text'; });
+      text = textBlock ? textBlock.text : '';
+    }
+    if(!text) text = data.output?.text || data.choices?.[0]?.message?.content || '';
+
+    return { text: text, provider: data.provider || 'ai' };
+  } catch(e) {
+    return { error: 'network', message: 'Could not reach AI service. Check your internet connection.' };
+  }
+}
+
+async function sendChat(){if(chatBusy)return;var inp=document.getElementById('cw-inp');var text=inp.value.trim();if(!text)return;inp.value='';document.getElementById('cw-quick').style.display='none';addMsg('user',text);chatBusy=true;addTyping();try{var msgs=chatHistory.slice(-8).map(function(m){return{role:m.role==='user'?'user':'assistant',content:m.content};});var res=await fetch('/api/claude',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:200,system:CHAT_SYS,messages:msgs})});var data=await res.json();var reply=data.content&&data.content.find(function(c){return c.type==='text';});removeTyping();addMsg('bot',reply?reply.text:'Happy to help! Email Idris at adeyinka846@gmail.com for the fastest response.');}catch(e){removeTyping();addMsg('bot','Something went wrong. Please email Idris directly at adeyinka846@gmail.com — he responds within 24 hours.');}chatBusy=false;}
+function qChat(btn){document.getElementById('cw-inp').value=btn.textContent;sendChat();}
+document.getElementById('cw-inp').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat();});
+(function(){if(!sessionStorage.getItem('nx_chat')){setTimeout(function(){if(!chatOpen){toggleChat();sessionStorage.setItem('nx_chat','1');}},10000);}})();
+</script>
+</body>
+</html>

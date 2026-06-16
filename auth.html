@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="description" content="Sign in to Belight Nexus AI — The AI Workforce for Modern Businesses">
+<title>Sign In — Belight Nexus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="nexus.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{background:#070707;color:#E8E4D9;font-family:'Syne',-apple-system,sans-serif;min-height:100vh;display:flex;-webkit-font-smoothing:antialiased;}
+:root{--gold:#F5C842;--deep:#0C0C10;--sf:#13131A;--sf2:#1A1A24;--br:rgba(245,200,66,.15);--br2:rgba(245,200,66,.38);--text:#E8E4D9;--mu:#6A6660;--mu2:#9A9690;--ok:#4ADE80;--er:#F87171;--bl:#60A5FA;}
+.left{width:44%;background:var(--deep);display:flex;flex-direction:column;justify-content:space-between;padding:48px;position:relative;overflow:hidden;}
+.left-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,200,66,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,200,66,.03) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;}
+.left-glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 20% 80%,rgba(245,200,66,.06) 0%,transparent 70%);pointer-events:none;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--gold);position:relative;z-index:1;text-decoration:none;display:flex;align-items:center;gap:10px;}
+.logo em{font-style:italic;}
+.logo span{color:var(--text);font-weight:300;}
+.tagline{position:relative;z-index:1;}
+.tagline h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,48px);font-weight:300;line-height:1.05;color:var(--text);margin-bottom:14px;}
+.tagline h2 em{font-style:italic;color:var(--gold);}
+.tagline p{font-size:14px;line-height:1.8;color:var(--mu2);max-width:300px;}
+.feats{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;}
+.feat{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mu2);}
+.feat-ico{width:28px;height:28px;background:rgba(245,200,66,.08);border:1px solid var(--br);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.left-badge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ok);border:1px solid rgba(74,222,128,.2);padding:7px 14px;background:rgba(74,222,128,.04);}
+.bdot{width:5px;height:5px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.right{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 40px;background:#070707;}
+.box{width:100%;max-width:420px;}
+.tabs{display:flex;gap:2px;margin-bottom:28px;}
+.tab{flex:1;padding:11px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:var(--sf);border:1px solid var(--br);color:var(--mu);cursor:pointer;transition:all .2s;}
+.tab.active{background:var(--gold);color:#070707;border-color:var(--gold);font-weight:700;}
+.tab:not(.active):hover{border-color:var(--br2);color:var(--text);}
+.panel{display:none;animation:pIn .3s ease;}
+.panel.active{display:block;}
+@keyframes pIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.atitle{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.atitle em{font-style:italic;color:var(--gold);}
+.asub{font-size:13px;color:var(--mu2);margin-bottom:20px;line-height:1.6;}
+.field{margin-bottom:14px;}
+.flbl{display:block;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin-bottom:6px;}
+.finp{width:100%;background:var(--sf);border:1px solid var(--br);color:var(--text);font-family:'Syne',sans-serif;font-size:16px;padding:13px 15px;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none;}
+.finp:focus{border-color:var(--br2);}
+.finp::placeholder{color:var(--mu);}
+.finp.err{border-color:var(--er);}
+.frow{display:flex;gap:10px;}
+.frow .field{flex:1;}
+.terms{font-size:11px;color:var(--mu);line-height:1.6;margin-bottom:16px;}
+.terms a{color:var(--gold);}
+.btn-auth{width:100%;background:var(--gold);color:#070707;border:none;padding:15px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:opacity .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-auth:hover{opacity:.88;}
+.btn-auth:disabled{opacity:.4;cursor:not-allowed;}
+.ring{display:inline-block;width:13px;height:13px;border:2px solid rgba(0,0,0,.3);border-top-color:#000;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.msg{font-size:12px;padding:10px 14px;margin-bottom:12px;display:none;line-height:1.5;}
+.msg.show{display:block;}
+.msg.e{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);color:var(--er);}
+.msg.o{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);color:var(--ok);}
+.msg.i{background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.2);color:var(--bl);}
+.confirm-box{display:none;margin-top:16px;background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.25);padding:20px;}
+.confirm-box.show{display:block;}
+.confirm-ttl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--bl);margin-bottom:10px;}
+.confirm-p{font-size:13px;color:var(--mu2);line-height:1.7;margin-bottom:12px;}
+.confirm-warn{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);padding:10px 12px;margin-bottom:14px;font-size:12px;color:#FBBF24;line-height:1.6;}
+.btn-sm{width:100%;padding:12px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin-bottom:8px;transition:all .2s;}
+.btn-sm.solid{background:var(--gold);color:#070707;border:none;}
+.btn-sm.solid:hover{opacity:.88;}
+.btn-sm.ghost{background:transparent;border:1px solid var(--br);color:var(--mu2);}
+.btn-sm.ghost:hover{border-color:var(--br2);color:var(--text);}
+.forgot{float:right;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--mu);cursor:pointer;transition:color .2s;}
+.forgot:hover{color:var(--gold);}
+.back-btn{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px;display:flex;align-items:center;gap:6px;transition:color .2s;}
+.back-btn:hover{color:var(--gold);}
+.sw{text-align:center;margin-top:16px;font-size:12px;color:var(--mu);}
+.sw a{color:var(--gold);cursor:pointer;}
+.sw a:hover{text-decoration:underline;}
+.device-note{display:flex;gap:8px;padding:10px 12px;background:rgba(245,200,66,.04);border:1px solid var(--br);margin-top:14px;}
+.device-note-ico{font-size:14px;flex-shrink:0;margin-top:1px;}
+.device-note-txt{font-size:11px;color:var(--mu2);line-height:1.6;}
+@media(max-width:768px){body{flex-direction:column;}.left{width:100%;padding:24px 20px;min-height:auto;}.tagline,.feats{display:none;}.right{padding:24px 20px;align-items:flex-start;}.box{max-width:100%;}.frow{flex-direction:column;gap:0;}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="left">
+  <div class="left-grid"></div>
+  <div class="left-glow"></div>
+  <a href="marketing.html" class="logo">✦ Belight <em>Nexus</em> <span>AI</span></a>
+  <div class="tagline">
+    <h2>The AI Workforce<br>for <em>Modern Business.</em></h2>
+    <p>Deploy 13 intelligent AI agents across every department. Free audit, custom blueprint, real results.</p>
+  </div>
+  <div class="feats">
+    <div class="feat"><div class="feat-ico">🤖</div>13 AI Agents — Customer service, sales, HR & more</div>
+    <div class="feat"><div class="feat-ico">✦</div>Free AI Audit — Custom blueprint in 3 minutes</div>
+    <div class="feat"><div class="feat-ico">🔒</div>Cloud auth — Works on all your devices</div>
+    <div class="feat"><div class="feat-ico">🌍</div>Built in Nigeria · Serving the world</div>
+  </div>
+  <div class="left-badge"><div class="bdot"></div>Platform Online · Cloud Auth Active</div>
+</div>
+
+<div class="right">
+  <div class="box">
+    <div class="tabs" role="tablist">
+      <button class="tab active" id="t-login" role="tab" onclick="switchTab('login')">Sign In</button>
+      <button class="tab" id="t-register" role="tab" onclick="switchTab('register')">Create Account</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="panel active" id="p-login">
+      <h1 class="atitle">Welcome <em>back.</em></h1>
+      <p class="asub">Sign in to access your AI command center.</p>
+      <div class="msg e" id="le"></div>
+      <div class="msg o" id="ls"></div>
+      <div class="field">
+        <label class="flbl" for="li-e">Email Address</label>
+        <input class="finp" id="li-e" type="email" placeholder="you@company.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label class="flbl" for="li-p">Password <span class="forgot" onclick="switchTab('forgot')">Forgot password?</span></label>
+        <input class="finp" id="li-p" type="password" placeholder="Your password" autocomplete="current-password">
+      </div>
+      <button class="btn-auth" id="login-btn" onclick="doLogin()">Sign In →</button>
+      <div class="device-note">
+        <span class="device-note-ico">🔒</span>
+        <span class="device-note-txt">Your account is securely stored in the cloud — sign in from any phone, tablet, or computer.</span>
+      </div>
+      <p class="sw">No account? <a onclick="switchTab('register')">Create one free</a></p>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="panel" id="p-register">
+      <h1 class="atitle">Join <em>Nexus.</em></h1>
+      <p class="asub">Create your free account. Works on all devices.</p>
+      <div class="msg e" id="re"></div>
+      <div class="msg o" id="rs"></div>
+      <div class="frow">
+        <div class="field"><label class="flbl" for="rg-fn">First Name *</label><input class="finp" id="rg-fn" type="text" placeholder="Amaka" autocomplete="given-name"></div>
+        <div class="field"><label class="flbl" for="rg-ln">Last Name *</label><input class="finp" id="rg-ln" type="text" placeholder="Okonkwo" autocomplete="family-name"></div>
+      </div>
+      <div class="field"><label class="flbl" for="rg-co">Company Name</label><input class="finp" id="rg-co" type="text" placeholder="Zenith Logistics Ltd" autocomplete="organization"></div>
+      <div class="field"><label class="flbl" for="rg-em">Work Email *</label><input class="finp" id="rg-em" type="email" placeholder="you@company.com" autocomplete="email"></div>
+      <div class="field"><label class="flbl" for="rg-pw">Password * <span style="color:var(--mu);font-size:8px;font-family:'Space Mono',monospace;">(min 8 characters)</span></label><input class="finp" id="rg-pw" type="password" placeholder="Create a strong password" autocomplete="new-password"></div>
+      <p class="terms">By creating an account you agree to Belight's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+      <button class="btn-auth" id="reg-btn" onclick="doRegister()">Create Free Account →</button>
+      <div class="confirm-box" id="confirm-box">
+        <div class="confirm-ttl">✉ Check Your Email</div>
+        <p class="confirm-p">We sent a confirmation link to <strong id="confirm-em" style="color:var(--text)"></strong>. Click it then come back here.</p>
+        <div class="confirm-warn">⚠ <strong>Don't see it?</strong> Check your <strong>spam / junk folder</strong> and Gmail Promotions tab.</div>
+        <button class="btn-sm solid" id="try-login-btn" onclick="tryAfterConfirm()">I Confirmed — Sign Me In →</button>
+        <button class="btn-sm ghost" id="resend-btn" onclick="doResend()">Resend Confirmation Email</button>
+      </div>
+      <p class="sw">Already have an account? <a onclick="switchTab('login')">Sign in</a></p>
+    </div>
+
+    <!-- FORGOT -->
+    <div class="panel" id="p-forgot">
+      <button class="back-btn" onclick="switchTab('login')">← Back to Sign In</button>
+      <h1 class="atitle">Reset your <em>password.</em></h1>
+      <p class="asub">Enter your email and we'll send a reset link.</p>
+      <div class="msg e" id="fe"></div>
+      <div class="msg o" id="fs"></div>
+      <div class="field"><label class="flbl" for="fg-em">Email Address</label><input class="finp" id="fg-em" type="email" placeholder="you@company.com" autocomplete="email"></div>
+      <button class="btn-auth" id="forgot-btn" onclick="doForgot()">Send Reset Link →</button>
+      <p class="sw">Remembered it? <a onclick="switchTab('login')">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Redirect if already logged in
+(function(){
+  var u=NEXUS.getLocal();
+  if(u){var r=localStorage.getItem('bl_redirect');localStorage.removeItem('bl_redirect');window.location.href=r&&r.indexOf('auth')<0?r:'dashboard.html';}
+})();
+
+var _regEmail='',_regPw='',_regName='';
+
+function switchTab(t){
+  ['login','register','forgot'].forEach(function(x){
+    var tb=document.getElementById('t-'+x);
+    if(tb){tb.classList.toggle('active',x===t);}
+    document.getElementById('p-'+x).classList.toggle('active',x===t);
+  });
+  clearMsgs();
+}
+function clearMsgs(){document.querySelectorAll('.msg').forEach(function(e){e.classList.remove('show');e.textContent='';});document.getElementById('confirm-box').classList.remove('show');}
+function showE(id,m){var e=document.getElementById(id);if(e){e.textContent=m;e.classList.add('show');}}
+function showO(id,m){var e=document.getElementById(id);if(e){e.textContent=m;e.classList.add('show');}}
+function setL(id,on,txt){var b=document.getElementById(id);if(!b)return;b.disabled=on;b.innerHTML=on?'<span class="ring"></span> Please wait...':txt;}
+function isEmail(e){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
+
+async function doLogin(){
+  clearMsgs();
+  var em=document.getElementById('li-e').value.trim();
+  var pw=document.getElementById('li-p').value;
+  if(!em||!pw){showE('le','Please fill in all fields.');return;}
+  if(!isEmail(em)){showE('le','Please enter a valid email address.');return;}
+  setL('login-btn',true,'Sign In →');
+  var res=await NEXUS.signIn(em,pw);
+  if(res.error){
+    setL('login-btn',false,'Sign In →');
+    showE('le',res.error);
+    document.getElementById('li-p').classList.add('err');
+    setTimeout(function(){document.getElementById('li-p').classList.remove('err');},2000);
+  } else {
+    showO('ls','Welcome back, '+res.user.name.split(' ')[0]+'! Loading dashboard...');
+    setTimeout(function(){
+      var r=localStorage.getItem('bl_redirect');
+      localStorage.removeItem('bl_redirect');
+      window.location.href=r&&r.indexOf('auth')<0?r:'dashboard.html';
+    },700);
+  }
+}
+
+async function doRegister(){
+  clearMsgs();
+  var fn=document.getElementById('rg-fn').value.trim();
+  var ln=document.getElementById('rg-ln').value.trim();
+  var co=document.getElementById('rg-co').value.trim();
+  var em=document.getElementById('rg-em').value.trim();
+  var pw=document.getElementById('rg-pw').value;
+  if(!fn||!ln||!em||!pw){showE('re','Please fill in all required fields.');return;}
+  if(!isEmail(em)){showE('re','Please enter a valid email address.');return;}
+  if(pw.length<8){showE('re','Password must be at least 8 characters.');return;}
+  setL('reg-btn',true,'Creating account...');
+  var res=await NEXUS.signUp(em,pw,fn+' '+ln,co||'Independent');
+  if(res.error){setL('reg-btn',false,'Create Free Account →');showE('re',res.error);return;}
+  if(res.user){
+    showO('rs','Welcome to Belight Nexus, '+fn+'! Loading your dashboard...');
+    setTimeout(function(){window.location.href='dashboard.html';},700);
+    return;
+  }
+  // Email confirmation required
+  setL('reg-btn',false,'Create Free Account →');
+  _regEmail=em;_regPw=pw;_regName=fn;
+  document.getElementById('confirm-em').textContent=em;
+  document.getElementById('confirm-box').classList.add('show');
+}
+
+async function tryAfterConfirm(){
+  if(!_regEmail||!_regPw)return;
+  var btn=document.getElementById('try-login-btn');
+  btn.disabled=true;btn.textContent='Checking...';
+  var res=await NEXUS.signIn(_regEmail,_regPw);
+  if(res.user){
+    showO('rs','Welcome, '+_regName+'! Loading dashboard...');
+    setTimeout(function(){window.location.href='dashboard.html';},700);
+  } else {
+    btn.disabled=false;btn.textContent='I Confirmed — Sign Me In →';
+    showE('re','Email not confirmed yet. Check inbox and spam, then try again.');
+  }
+}
+
+async function doResend(){
+  var btn=document.getElementById('resend-btn');
+  btn.disabled=true;btn.textContent='Sending...';
+  await NEXUS.resetPassword(_regEmail);
+  btn.textContent='Sent! Check your inbox and spam.';
+  setTimeout(function(){btn.disabled=false;btn.textContent='Resend Confirmation Email';},8000);
+}
+
+async function doForgot(){
+  clearMsgs();
+  var em=document.getElementById('fg-em').value.trim();
+  if(!em||!isEmail(em)){showE('fe','Please enter a valid email address.');return;}
+  setL('forgot-btn',true,'Send Reset Link →');
+  var res=await NEXUS.resetPassword(em);
+  setL('forgot-btn',false,'Send Reset Link →');
+  if(res.error){showE('fe',res.error);}
+  else{showO('fs','✓ Reset link sent to '+em+'. Check inbox and spam folder.');}
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){
+    var a=document.querySelector('.panel.active').id;
+    if(a==='p-login')doLogin();
+    else if(a==='p-register')doRegister();
+    else if(a==='p-forgot')doForgot();
+  }
+});
+</script>
+</body>
+</html>

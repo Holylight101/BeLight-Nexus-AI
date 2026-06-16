@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Free AI Audit — Belight Nexus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="nexus.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:#070707;color:#E8E4D9;font-family:'Syne',-apple-system,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;padding-top:60px;}
+:root{--gold:#F5C842;--gg:rgba(245,200,66,.1);--gg2:rgba(245,200,66,.05);--black:#070707;--deep:#0C0C10;--sf:#13131A;--sf2:#1A1A24;--br:rgba(245,200,66,.13);--br2:rgba(245,200,66,.35);--text:#E8E4D9;--mu:#6A6660;--mu2:#9A9690;--ok:#4ADE80;--er:#F87171;--bl:#60A5FA;--wa:#FBBF24;}
+.page{max-width:820px;margin:0 auto;padding:36px 24px 80px;}
+.audit-hd{text-align:center;margin-bottom:40px;}
+.audit-kicker{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid var(--br);padding:7px 16px;margin-bottom:20px;background:var(--gg2);}
+.kdot{width:5px;height:5px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.audit-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,58px);font-weight:300;color:#FAFAF8;line-height:1.05;margin-bottom:12px;}
+.audit-title em{font-style:italic;color:var(--gold);}
+.audit-sub{font-size:15px;color:var(--mu2);line-height:1.75;max-width:500px;margin:0 auto;}
+/* STEPS */
+.steps-bar{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:36px;}
+.step-item{display:flex;align-items:center;gap:8px;}
+.step-num{width:32px;height:32px;border-radius:50%;border:1px solid var(--br);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--mu);transition:all .3s;}
+.step-num.active{background:var(--gold);color:var(--black);border-color:var(--gold);}
+.step-num.done{background:var(--ok);color:var(--black);border-color:var(--ok);}
+.step-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);}
+.step-lbl.active{color:var(--gold);}
+.step-connector{width:32px;height:1px;background:var(--br);margin:0 4px;}
+/* AUDIT FORM */
+.audit-form{background:var(--sf);border:1px solid var(--br);padding:36px;}
+.form-step{display:none;animation:fadeIn .3s ease;}
+.form-step.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.q-num{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.q-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.q-sub{font-size:13px;color:var(--mu2);line-height:1.65;margin-bottom:24px;}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px;}
+.opt{background:var(--sf2);border:1px solid var(--br);padding:14px 16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:10px;}
+.opt:hover{border-color:var(--br2);}
+.opt.selected{border-color:var(--gold);background:var(--gg);}
+.opt-icon{font-size:20px;flex-shrink:0;}
+.opt-text{font-size:13px;color:var(--text);font-weight:500;}
+.opt-desc{font-size:11px;color:var(--mu2);margin-top:2px;}
+.text-inp{width:100%;background:var(--sf2);border:1px solid var(--br);color:var(--text);font-family:'Syne',sans-serif;font-size:14px;padding:14px 16px;outline:none;resize:vertical;min-height:110px;line-height:1.7;transition:border-color .2s;-webkit-appearance:none;margin-bottom:24px;}
+.text-inp:focus{border-color:var(--br2);}
+.text-inp::placeholder{color:var(--mu);}
+.form-nav{display:flex;align-items:center;justify-content:space-between;margin-top:4px;}
+.btn-next{background:var(--gold);color:var(--black);border:none;padding:13px 32px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:opacity .2s;}
+.btn-next:hover{opacity:.88;}
+.btn-next:disabled{opacity:.4;cursor:not-allowed;}
+.btn-back{background:transparent;border:1px solid var(--br);color:var(--mu2);padding:13px 24px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-back:hover{border-color:var(--br2);color:var(--text);}
+.q-note{font-family:'Space Mono',monospace;font-size:9px;color:var(--mu);letter-spacing:.08em;}
+/* GENERATING */
+.generating{text-align:center;padding:40px 20px;}
+.gen-icon{font-size:48px;margin-bottom:20px;animation:spin 3s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.gen-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--text);margin-bottom:12px;}
+.gen-sub{font-size:14px;color:var(--mu2);margin-bottom:24px;line-height:1.6;}
+.gen-bar{background:var(--sf2);border:1px solid var(--br);height:6px;border-radius:3px;overflow:hidden;}
+.gen-fill{height:100%;background:var(--gold);border-radius:3px;transition:width .5s ease;width:0%;}
+.gen-status{font-family:'Space Mono',monospace;font-size:10px;color:var(--mu);letter-spacing:.1em;margin-top:12px;}
+/* BLUEPRINT */
+.blueprint{display:none;}
+.blueprint.show{display:block;animation:fadeIn .4s ease;}
+.bp-hd{text-align:center;padding:32px 0 24px;border-bottom:1px solid var(--br);margin-bottom:28px;}
+.bp-badge{display:inline-block;background:var(--ok);color:var(--black);font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;margin-bottom:14px;}
+.bp-title{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,4vw,40px);font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.2;}
+.bp-company{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.bp-summary{font-size:14px;line-height:1.8;color:var(--mu2);}
+.bp-sec{margin-bottom:24px;}
+.bp-sec-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.bp-sec-lbl::after{content:'';flex:1;height:1px;background:var(--br);}
+.bp-content{font-size:13px;line-height:1.85;color:var(--mu2);background:var(--sf2);border:1px solid var(--br);border-left:3px solid var(--gold);padding:16px 20px;}
+.bp-content strong{color:var(--text);display:block;margin-bottom:6px;}
+.bp-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.bp-list li{font-size:13px;color:var(--mu2);line-height:1.6;display:flex;gap:8px;padding:10px 0;border-bottom:1px solid var(--br);}
+.bp-list li:last-child{border-bottom:none;}
+.bp-list li::before{content:'◆';color:var(--gold);font-size:7px;margin-top:4px;flex-shrink:0;}
+.bp-list li strong{color:var(--text);}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.impact-card{background:var(--sf2);border:1px solid var(--br);padding:18px 14px;text-align:center;}
+.impact-val{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:4px;}
+.impact-lbl{font-size:11px;color:var(--mu2);}
+.bp-cta{background:var(--gold);padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;}
+.bp-cta-text h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--black);margin-bottom:4px;}
+.bp-cta-text p{font-size:12px;color:rgba(0,0,0,.6);}
+.bp-cta-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.btn-bp-dark{background:var(--black);color:var(--gold);border:none;padding:11px 22px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s;text-decoration:none;display:inline-block;}
+.btn-bp-dark:hover{background:#0E0E14;}
+.btn-bp-restart{background:transparent;border:1px solid rgba(0,0,0,.25);color:rgba(0,0,0,.7);padding:11px 18px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-bp-restart:hover{border-color:rgba(0,0,0,.5);}
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:400;background:rgba(7,7,7,.97);border-top:1px solid var(--br);padding:8px 0;backdrop-filter:blur(10px);}
+.bnav-items{display:flex;justify-content:space-around;}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;cursor:pointer;text-decoration:none;color:var(--mu);transition:color .2s;}
+.bn-item.active,.bn-item:hover{color:var(--gold);}
+.bn-ico{font-size:18px;}.bn-lbl{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.08em;text-transform:uppercase;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--br);}
+@media(max-width:768px){.opt-grid{grid-template-columns:1fr;}.impact-grid{grid-template-columns:1fr 1fr;}.bp-cta{flex-direction:column;}.bnav{display:block;}body{padding-bottom:80px;}.audit-form{padding:24px 20px;}.page{padding:24px 16px 100px;}}
+</style>
+</head>
+<body>
+<nav class="bnav">
+  <div class="bnav-items">
+    <a class="bn-item" href="dashboard.html"><div class="bn-ico">◈</div><div class="bn-lbl">Home</div></a>
+    <a class="bn-item" href="agents.html"><div class="bn-ico">🤖</div><div class="bn-lbl">Agents</div></a>
+    <a class="bn-item" href="agent.html"><div class="bn-ico">💬</div><div class="bn-lbl">Chat</div></a>
+    <a class="bn-item active" href="audit.html"><div class="bn-ico">✦</div><div class="bn-lbl">Audit</div></a>
+    <div class="bn-item" onclick="NEXUS.openFB()"><div class="bn-ico">❓</div><div class="bn-lbl">Help</div></div>
+  </div>
+</nav>
+<div class="page">
+  <div class="audit-hd">
+    <div class="audit-kicker"><div class="kdot"></div>Free · 3 Minutes · Custom Blueprint</div>
+    <h1 class="audit-title">Your Free <em>AI Business Audit</em></h1>
+    <p class="audit-sub">Answer 5 questions. Belight Agent generates a custom AI solution blueprint built specifically for your company.</p>
+  </div>
+  <div class="steps-bar" id="steps-bar">
+    <div class="step-item"><div class="step-num active" id="sn-1">1</div><div class="step-lbl active" id="sl-1">Industry</div></div>
+    <div class="step-connector"></div>
+    <div class="step-item"><div class="step-num" id="sn-2">2</div><div class="step-lbl" id="sl-2">Size</div></div>
+    <div class="step-connector"></div>
+    <div class="step-item"><div class="step-num" id="sn-3">3</div><div class="step-lbl" id="sl-3">Problem</div></div>
+    <div class="step-connector"></div>
+    <div class="step-item"><div class="step-num" id="sn-4">4</div><div class="step-lbl" id="sl-4">Tools</div></div>
+    <div class="step-connector"></div>
+    <div class="step-item"><div class="step-num" id="sn-5">5</div><div class="step-lbl" id="sl-5">Goals</div></div>
+  </div>
+  <div class="audit-form" id="audit-form">
+    <!-- Q1 -->
+    <div class="form-step active" id="q1">
+      <div class="q-num">Question 1 of 5</div>
+      <h2 class="q-title">What industry is your business in?</h2>
+      <p class="q-sub">This helps us recommend the most relevant AI agents for your specific market.</p>
+      <div class="opt-grid">
+        <div class="opt" onclick="pick(this,'industry','E-commerce & Retail')"><div class="opt-icon">🛍️</div><div><div class="opt-text">E-commerce & Retail</div></div></div>
+        <div class="opt" onclick="pick(this,'industry','Logistics & Supply Chain')"><div class="opt-icon">🚚</div><div><div class="opt-text">Logistics & Supply Chain</div></div></div>
+        <div class="opt" onclick="pick(this,'industry','Financial Services & Fintech')"><div class="opt-icon">💳</div><div><div class="opt-text">Financial Services</div></div></div>
+        <div class="opt" onclick="pick(this,'industry','Healthcare & Wellness')"><div class="opt-icon">🏥</div><div><div class="opt-text">Healthcare & Wellness</div></div></div>
+        <div class="opt" onclick="pick(this,'industry','Technology & Software')"><div class="opt-icon">💻</div><div><div class="opt-text">Technology & Software</div></div></div>
+        <div class="opt" onclick="pick(this,'industry','Professional Services & Consulting')"><div class="opt-icon">💼</div><div><div class="opt-text">Professional Services</div></div></div>
+        <div class="opt" onclick="pick(this,'industry','Education & Training')"><div class="opt-icon">📚</div><div><div class="opt-text">Education & Training</div></div></div>
+        <div class="opt" onclick="pick(this,'industry','Other')"><div class="opt-icon">🌍</div><div><div class="opt-text">Other Industry</div></div></div>
+      </div>
+      <div class="form-nav"><span class="q-note">Select one option to continue</span><button class="btn-next" id="next-1" onclick="goTo(2)" disabled>Next →</button></div>
+    </div>
+    <!-- Q2 -->
+    <div class="form-step" id="q2">
+      <div class="q-num">Question 2 of 5</div>
+      <h2 class="q-title">How large is your team?</h2>
+      <p class="q-sub">Team size helps us recommend the right scale of AI automation for your business.</p>
+      <div class="opt-grid">
+        <div class="opt" onclick="pick(this,'size','Solo (just me)')"><div class="opt-icon">👤</div><div><div class="opt-text">Solo — Just me</div></div></div>
+        <div class="opt" onclick="pick(this,'size','Small (2–10 people)')"><div class="opt-icon">👥</div><div><div class="opt-text">Small — 2 to 10</div></div></div>
+        <div class="opt" onclick="pick(this,'size','Medium (11–50 people)')"><div class="opt-icon">🏢</div><div><div class="opt-text">Medium — 11 to 50</div></div></div>
+        <div class="opt" onclick="pick(this,'size','Large (50+ people)')"><div class="opt-icon">🏗️</div><div><div class="opt-text">Large — 50+ people</div></div></div>
+      </div>
+      <div class="form-nav"><button class="btn-back" onclick="goTo(1)">← Back</button><button class="btn-next" id="next-2" onclick="goTo(3)" disabled>Next →</button></div>
+    </div>
+    <!-- Q3 -->
+    <div class="form-step" id="q3">
+      <div class="q-num">Question 3 of 5</div>
+      <h2 class="q-title">What is your biggest business challenge right now?</h2>
+      <p class="q-sub">Be as specific as possible. The more detail you give, the more relevant your blueprint will be.</p>
+      <div class="opt-grid">
+        <div class="opt" onclick="pick(this,'problem','Customer service is overwhelmed — too many messages, slow responses')"><div class="opt-icon">💬</div><div><div class="opt-text">Customer Service Overload</div><div class="opt-desc">Too many messages, slow responses</div></div></div>
+        <div class="opt" onclick="pick(this,'problem','Sales leads go cold — poor follow-up and pipeline management')"><div class="opt-icon">📈</div><div><div class="opt-text">Sales Not Converting</div><div class="opt-desc">Leads going cold, poor follow-up</div></div></div>
+        <div class="opt" onclick="pick(this,'problem','Team is buried in manual work — data entry, reporting, admin tasks')"><div class="opt-icon">⚙️</div><div><div class="opt-text">Manual Work Overload</div><div class="opt-desc">Data entry, reporting, admin tasks</div></div></div>
+        <div class="opt" onclick="pick(this,'problem','No clear data — making decisions without proper business intelligence')"><div class="opt-icon">📊</div><div><div class="opt-text">No Clear Business Data</div><div class="opt-desc">Decisions without proper insights</div></div></div>
+        <div class="opt" onclick="pick(this,'problem','Team coordination and project management is a constant struggle')"><div class="opt-icon">📋</div><div><div class="opt-text">Project & Team Chaos</div><div class="opt-desc">Missed deadlines, poor coordination</div></div></div>
+        <div class="opt" onclick="pick(this,'problem','Marketing is inconsistent — no system for content and campaigns')"><div class="opt-icon">📢</div><div><div class="opt-text">Marketing Inconsistency</div><div class="opt-desc">No system for content or campaigns</div></div></div>
+        <div class="opt" onclick="pick(this,'problem','HR and recruitment takes too much time and manual effort')"><div class="opt-icon">👥</div><div><div class="opt-text">HR & Recruitment Slow</div><div class="opt-desc">Too much time on hiring and admin</div></div></div>
+        <div class="opt" onclick="pick(this,'problem','Other business challenge')"><div class="opt-icon">🎯</div><div><div class="opt-text">Other Challenge</div><div class="opt-desc">Something specific to my business</div></div></div>
+      </div>
+      <div class="form-nav"><button class="btn-back" onclick="goTo(2)">← Back</button><button class="btn-next" id="next-3" onclick="goTo(4)" disabled>Next →</button></div>
+    </div>
+    <!-- Q4 -->
+    <div class="form-step" id="q4">
+      <div class="q-num">Question 4 of 5</div>
+      <h2 class="q-title">Which tools does your business currently use?</h2>
+      <p class="q-sub">This helps us design an AI system that works with what you already have.</p>
+      <div class="opt-grid">
+        <div class="opt" onclick="pickMulti(this,'tools','WhatsApp Business')"><div class="opt-icon">💚</div><div><div class="opt-text">WhatsApp Business</div></div></div>
+        <div class="opt" onclick="pickMulti(this,'tools','Gmail / Google Workspace')"><div class="opt-icon">📧</div><div><div class="opt-text">Gmail / Google Workspace</div></div></div>
+        <div class="opt" onclick="pickMulti(this,'tools','Slack')"><div class="opt-icon">⚡</div><div><div class="opt-text">Slack</div></div></div>
+        <div class="opt" onclick="pickMulti(this,'tools','Salesforce / CRM')"><div class="opt-icon">🔧</div><div><div class="opt-text">Salesforce / CRM</div></div></div>
+        <div class="opt" onclick="pickMulti(this,'tools','Shopify / E-commerce Platform')"><div class="opt-icon">🛒</div><div><div class="opt-text">Shopify / E-commerce</div></div></div>
+        <div class="opt" onclick="pickMulti(this,'tools','Excel / Google Sheets')"><div class="opt-icon">📊</div><div><div class="opt-text">Excel / Google Sheets</div></div></div>
+        <div class="opt" onclick="pickMulti(this,'tools','Notion / Project Management Tool')"><div class="opt-icon">📝</div><div><div class="opt-text">Notion / Project Tools</div></div></div>
+        <div class="opt" onclick="pickMulti(this,'tools','No major tools yet')"><div class="opt-icon">🆕</div><div><div class="opt-text">No major tools yet</div></div></div>
+      </div>
+      <div class="form-nav"><button class="btn-back" onclick="goTo(3)">← Back</button><button class="btn-next" id="next-4" onclick="goTo(5)">Next →</button></div>
+    </div>
+    <!-- Q5 -->
+    <div class="form-step" id="q5">
+      <div class="q-num">Question 5 of 5</div>
+      <h2 class="q-title">Describe your ideal outcome in your own words.</h2>
+      <p class="q-sub">What would success look like 3 months from now if AI was working perfectly for your business?</p>
+      <textarea class="text-inp" id="outcome-inp" placeholder="e.g. I want our customer service team to stop being overwhelmed. Ideally we could handle 3x more customers without hiring anyone new, and response times should be under 5 minutes..."></textarea>
+      <div class="form-nav">
+        <button class="btn-back" onclick="goTo(4)">← Back</button>
+        <button class="btn-next" id="generate-btn" onclick="generateBlueprint()">Generate My Blueprint ✦</button>
+      </div>
+    </div>
+    <!-- GENERATING -->
+    <div class="form-step" id="generating">
+      <div class="generating">
+        <div class="gen-icon">✦</div>
+        <h2 class="gen-title">Building your AI blueprint...</h2>
+        <p class="gen-sub">Belight Agent is analysing your business and designing a custom AI solution.</p>
+        <div class="gen-bar"><div class="gen-fill" id="gen-fill"></div></div>
+        <div class="gen-status" id="gen-status">Initialising analysis...</div>
+      </div>
+    </div>
+  </div>
+  <!-- BLUEPRINT OUTPUT -->
+  <div class="blueprint" id="blueprint"></div>
+</div>
+<script>
+var user=NEXUS.requireAuth();if(user)NEXUS.injectNav('audit');
+var ST={industry:'',size:'',problem:'',tools:[],outcome:''};
+var multiSelections={tools:[]};
+
+function pick(el,field,val){
+  var parent=el.closest('.opt-grid');
+  parent.querySelectorAll('.opt').forEach(function(o){o.classList.remove('selected');});
+  el.classList.add('selected');
+  ST[field]=val;
+  var nextBtn=document.getElementById('next-'+getCurrentStep());
+  if(nextBtn)nextBtn.disabled=false;
+}
+
+function pickMulti(el,field,val){
+  el.classList.toggle('selected');
+  var idx=multiSelections[field].indexOf(val);
+  if(idx>-1)multiSelections[field].splice(idx,1);
+  else multiSelections[field].push(val);
+  ST[field]=multiSelections[field];
+  var nextBtn=document.getElementById('next-4');
+  if(nextBtn)nextBtn.disabled=false;
+}
+
+var curStep=1;
+function getCurrentStep(){return curStep;}
+
+function goTo(n){
+  document.getElementById('q'+curStep).classList.remove('active');
+  updateStepBar(curStep,'done');
+  curStep=n;
+  var el=document.getElementById('q'+n);
+  if(el)el.classList.add('active');
+  updateStepBar(n,'active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateStepBar(n,state){
+  var numEl=document.getElementById('sn-'+n);
+  var lblEl=document.getElementById('sl-'+n);
+  if(!numEl)return;
+  numEl.className='step-num '+(state==='done'?'done':state==='active'?'active':'');
+  if(state==='done')numEl.textContent='✓';
+  else numEl.textContent=n;
+  if(lblEl)lblEl.className='step-lbl '+(state==='active'?'active':'');
+}
+
+
+// ── BELIGHT NEXUS AI — Universal AI Call Handler ─────────────────────────────
+// Handles all AI API calls through /api/claude proxy
+// Works with Qwen, Anthropic, or OpenAI — whichever key is configured
+async function belightAI(messages, system, maxTokens) {
+  try {
+    var res = await fetch('/api/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: messages,
+        system: system || null,
+        max_tokens: maxTokens || 1000
+      })
+    });
+
+    var data = await res.json();
+
+    if(!res.ok || data.error) {
+      // Handle specific error codes
+      if(data.code === 'NO_API_KEY') {
+        return { error: 'setup', message: 'AI service needs setup. Add QWEN_API_KEY to Netlify Environment Variables. Get it free at dashscope.aliyun.com' };
+      }
+      if(data.code === 'INVALID_KEY') {
+        return { error: 'key', message: 'Invalid API key. Check your ' + (data.provider||'AI') + ' key in Netlify Environment Variables.' };
+      }
+      if(data.code === 'RATE_LIMIT') {
+        return { error: 'rate', message: 'Too many requests. Please wait a moment and try again.' };
+      }
+      if(data.code === 'NETWORK_ERROR') {
+        return { error: 'network', message: 'Connection failed. Check your internet and try again.' };
+      }
+      return { error: 'api', message: data.error || 'AI service temporarily unavailable. Please try again.' };
+    }
+
+    // Extract text from response (works with Qwen, Anthropic, OpenAI normalised format)
+    var text = '';
+    if(data.content && Array.isArray(data.content)) {
+      var textBlock = data.content.find(function(c){ return c.type === 'text'; });
+      text = textBlock ? textBlock.text : '';
+    }
+    if(!text) text = data.output?.text || data.choices?.[0]?.message?.content || '';
+
+    return { text: text, provider: data.provider || 'ai' };
+  } catch(e) {
+    return { error: 'network', message: 'Could not reach AI service. Check your internet connection.' };
+  }
+}
+
+async function generateBlueprint(){
+  var outcome=document.getElementById('outcome-inp').value.trim();
+  if(!outcome){NEXUS.toast('Please describe your ideal outcome first.','warning');return;}
+  ST.outcome=outcome;
+  document.getElementById('q5').classList.remove('active');
+  document.getElementById('generating').classList.add('active');
+  updateStepBar(5,'done');
+  var fill=document.getElementById('gen-fill');
+  var status=document.getElementById('gen-status');
+  var steps=[
+    [10,'Analysing your industry...'],
+    [25,'Identifying key business challenges...'],
+    [45,'Matching AI agents to your needs...'],
+    [65,'Designing automation workflows...'],
+    [82,'Calculating projected impact...'],
+    [95,'Finalising your blueprint...']
+  ];
+  var si=0;
+  var tick=setInterval(function(){
+    if(si<steps.length){fill.style.width=steps[si][0]+'%';status.textContent=steps[si][1];si++;}
+  },700);
+
+  var prompt='You are Belight Agent, the AI consultant for Belight Nexus AI (adeyinka846@gmail.com). Generate a professional, detailed AI business blueprint based on this audit:\n\nIndustry: '+ST.industry+'\nTeam Size: ST.size+'\nBiggest Challenge: '+ST.problem+'\nCurrent Tools: '+(Array.isArray(ST.tools)?ST.tools.join(', '):ST.tools)+'\nIdeal Outcome: '+ST.outcome+'\n\nCreate a comprehensive, specific blueprint. Respond ONLY with a valid JSON object (no markdown, no extra text):\n{\n  "headline": "5-8 word compelling headline for this AI solution",\n  "summary": "2-3 sentence executive summary of the AI solution",\n  "solution_name": "name of the AI system",\n  "solution_overview": "detailed paragraph explaining the complete AI solution",\n  "agents": [\n    {"name": "agent name", "purpose": "specific role in their business", "priority": "High/Medium/Low"}\n  ],\n  "components": [\n    {"title": "component name", "description": "what it does and why it matters for their specific situation"}\n  ],\n  "impact": {\n    "time": {"value": "X hours/week", "label": "Time saved weekly"},\n    "efficiency": {"value": "X%", "label": "Efficiency improvement"},\n    "revenue": {"value": "specific metric", "label": "Revenue impact"}\n  },\n  "timeline": "realistic deployment timeline",\n  "first_step": "the single most important action they should take this week"\n}';
+
+  try{
+    var result=await belightAI([{role:'user',content:prompt}],null,1500);
+    clearInterval(tick);fill.style.width='100%';status.textContent='Blueprint complete!';
+    if(result.error){
+      var gs2=document.getElementById('gen-status');
+      if(gs2)gs2.textContent='Generating template blueprint...';
+      setTimeout(function(){renderFallback();},500);return;
+    }
+    var txt=(result.text||'').replace(/```json|```/g,'').trim();
+    var bp={};
+    try{bp=JSON.parse(txt);}catch(e){setTimeout(function(){renderFallback();},500);return;}
+    setTimeout(function(){renderBlueprint(bp);},500);
+    saveBlueprint(bp);
+  }catch(e){
+    clearInterval(tick);
+    setTimeout(function(){renderFallback();},400);
+  }
+}
+
+function saveBlueprint(bp){
+  try{
+    var bps=JSON.parse(localStorage.getItem('bl_blueprints')||'[]');
+    var u=NEXUS.getLocal();
+    bp.email=u?u.email:'';bp.company=u?u.company:'';bp.savedAt=Date.now();bp.industry=ST.industry;bp.problem=ST.problem;
+    bps=bps.filter(function(b){return b.email!==bp.email;});
+    bps.push(bp);localStorage.setItem('bl_blueprints',JSON.stringify(bps));
+  }catch(e){}
+}
+
+function renderBlueprint(bp){
+  document.getElementById('audit-form').style.display='none';
+  document.getElementById('steps-bar').style.display='none';
+  var u=NEXUS.getLocal();
+  var el=document.getElementById('blueprint');
+  el.classList.add('show');
+  el.innerHTML=
+    '<div class="audit-form">'+
+    '<div class="bp-hd">'+
+    '<div class="bp-badge">✓ AI Blueprint Generated</div>'+
+    '<h2 class="bp-title">'+esc(bp.headline||'Your Custom AI Solution')+'</h2>'+
+    '<div class="bp-company">'+esc((u?u.company:'')||ST.industry)+' · '+esc(ST.problem.substring(0,50))+'...</div>'+
+    '<p class="bp-summary">'+esc(bp.summary||'')+'</p>'+
+    '</div>'+
+    '<div class="bp-sec"><div class="bp-sec-lbl">Your AI System</div>'+
+    '<div class="bp-content"><strong>'+esc(bp.solution_name||'Custom AI System')+'</strong>'+esc(bp.solution_overview||'')+'</div></div>'+
+    '<div class="bp-sec"><div class="bp-sec-lbl">Recommended AI Agents</div>'+
+    '<ul class="bp-list">'+(bp.agents||[]).map(function(a){return '<li><div><strong>'+esc(a.name)+'</strong> — '+esc(a.purpose)+'<span style="float:right;font-family:\'Space Mono\',monospace;font-size:9px;color:var(--gold)">'+esc(a.priority)+'</span></div></li>';}).join('')+'</ul></div>'+
+    '<div class="bp-sec"><div class="bp-sec-lbl">System Components</div>'+
+    '<ul class="bp-list">'+(bp.components||[]).map(function(c){return '<li><div><strong>'+esc(c.title)+'</strong> '+esc(c.description)+'</div></li>';}).join('')+'</ul></div>'+
+    '<div class="bp-sec"><div class="bp-sec-lbl">Projected Impact</div>'+
+    '<div class="impact-grid">'+Object.values(bp.impact||{}).map(function(m){return '<div class="impact-card"><div class="impact-val">'+esc(m.value)+'</div><div class="impact-lbl">'+esc(m.label)+'</div></div>';}).join('')+'</div></div>'+
+    '<div class="bp-sec"><div class="bp-sec-lbl">Deployment Timeline</div>'+
+    '<div class="bp-content">'+esc(bp.timeline||'8–14 weeks for full deployment')+'</div></div>'+
+    '<div class="bp-sec"><div class="bp-sec-lbl">Your Action This Week</div>'+
+    '<div class="bp-content" style="border-left-color:var(--ok)"><strong style="color:var(--ok)">Do This Now</strong>'+esc(bp.first_step||'Email Idris at adeyinka846@gmail.com to schedule your free strategy call.')+'</div></div>'+
+    '<div class="bp-cta"><div class="bp-cta-text"><h3>Ready to implement this?</h3><p>Schedule your free 30-minute strategy call with Idris to walk through your blueprint.</p></div>'+
+    '<div class="bp-cta-btns"><a href="mailto:adeyinka846@gmail.com?subject=Blueprint Implementation — '+encodeURIComponent((u?u.company:'')||ST.industry)+'&body=Hi Idris, I have reviewed my blueprint and I am ready to discuss implementation." class="btn-bp-dark">Email Idris →</a>'+
+    '<button class="btn-bp-restart" onclick="location.reload()">New Audit</button></div></div>'+
+    '</div>';
+  window.scrollTo({top:0,behavior:'smooth'});
+  NEXUS.toast('Your AI blueprint is ready!','success');
+  NEXUS.addNotif('Blueprint Generated','Your custom AI solution blueprint is ready to review.','success');
+}
+
+function renderFallback(){
+  renderBlueprint({
+    headline:'AI Transformation Blueprint for '+ST.industry,
+    summary:'Based on your audit, we have identified a comprehensive AI solution to address your challenge with '+ST.problem.substring(0,60)+'.',
+    solution_name:'Belight AI Automation System',
+    solution_overview:'A custom AI system designed for your '+ST.size+' team in '+ST.industry+' that addresses your core challenge through intelligent automation, 24/7 availability, and seamless integration with your existing tools.',
+    agents:[{name:'Support AI',purpose:'Handle high-volume customer interactions automatically',priority:'High'},{name:'Analytics AI',purpose:'Provide real-time business intelligence and reporting',priority:'High'},{name:'Project Manager AI',purpose:'Keep your team coordinated and on track',priority:'Medium'}],
+    components:[{title:'Core AI Engine',description:'Powered by Claude — understands context, learns your business, and executes tasks intelligently'},{title:'Integration Layer',description:'Connects with '+((Array.isArray(ST.tools)&&ST.tools.length>0)?ST.tools.slice(0,2).join(' and '):'your existing tools')+' for seamless workflow'},{title:'Analytics Dashboard',description:'Real-time visibility into AI performance, business metrics, and ROI'}],
+    impact:{time:{value:'10+ hrs/wk',label:'Time saved weekly'},efficiency:{value:'80%',label:'Manual task reduction'},revenue:{value:'3× output',label:'Team productivity increase'}},
+    timeline:'8–12 weeks for full deployment and training',
+    first_step:'Email Idris at adeyinka846@gmail.com with this blueprint reference. Schedule your free 30-minute strategy call to discuss implementation specifics.'
+  });
+}
+
+function esc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+</script>
+</body>
+</html>

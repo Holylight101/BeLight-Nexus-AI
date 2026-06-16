@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Agent Chat — Belight Nexus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="nexus.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:#070707;color:#E8E4D9;font-family:'Syne',-apple-system,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;padding-top:60px;display:flex;flex-direction:column;}
+:root{--gold:#F5C842;--gg:rgba(245,200,66,.1);--gg2:rgba(245,200,66,.05);--black:#070707;--deep:#0C0C10;--sf:#13131A;--sf2:#1A1A24;--br:rgba(245,200,66,.13);--br2:rgba(245,200,66,.35);--text:#E8E4D9;--mu:#6A6660;--mu2:#9A9690;--ok:#4ADE80;--er:#F87171;--bl:#60A5FA;}
+.chat-wrap{display:flex;flex:1;min-height:calc(100vh - 60px);}
+.chat-sidebar{width:240px;background:var(--deep);border-right:1px solid var(--br);padding:20px 0;display:flex;flex-direction:column;flex-shrink:0;}
+.cs-logo{padding:0 18px 16px;border-bottom:1px solid var(--br);margin-bottom:16px;}
+.cs-logo-txt{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--gold);}
+.cs-logo-txt em{font-style:italic;}
+.cs-logo-sub{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--ok);margin-top:3px;}
+.cs-sec{padding:0 18px;margin-bottom:16px;}
+.cs-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:8px;}
+.agent-btn{display:flex;align-items:center;gap:9px;padding:9px 10px;background:transparent;border:1px solid transparent;width:100%;cursor:pointer;transition:all .2s;text-align:left;margin-bottom:4px;border-radius:2px;}
+.agent-btn:hover{background:var(--gg2);border-color:var(--br);}
+.agent-btn.active{background:var(--gg);border-color:var(--br2);}
+.agent-btn .ab-icon{font-size:18px;flex-shrink:0;}
+.agent-btn .ab-info{flex:1;min-width:0;}
+.agent-btn .ab-name{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.agent-btn .ab-role{font-family:'Space Mono',monospace;font-size:8px;color:var(--mu);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ab-status{width:6px;height:6px;border-radius:50%;background:var(--ok);flex-shrink:0;}
+.cs-bottom{margin-top:auto;padding:16px 18px 0;border-top:1px solid var(--br);}
+.cs-bottom-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:6px;}
+.cs-email{font-size:11px;color:var(--gold);margin-bottom:8px;}
+.cs-email-btn{display:block;width:100%;background:var(--gold);color:var(--black);border:none;padding:8px;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:opacity .2s;text-decoration:none;text-align:center;}
+.cs-email-btn:hover{opacity:.88;}
+.chat-main{flex:1;display:flex;flex-direction:column;min-width:0;}
+.chat-hd{padding:14px 24px;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;background:var(--deep);flex-shrink:0;}
+.chat-hd-l{display:flex;align-items:center;gap:12px;}
+.chat-agent-icon{font-size:28px;}
+.chat-agent-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--text);}
+.chat-agent-role{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);}
+.chat-status{display:flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:9px;color:var(--ok);letter-spacing:.08em;}
+.chat-status-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);}
+.msgs{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;}
+.msg{display:flex;gap:12px;animation:msgIn .3s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.msg.user{flex-direction:row-reverse;}
+.msg-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.msg-av.agent{background:var(--gg);border:1px solid var(--br);}
+.msg-av.user{background:var(--gold);font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--black);}
+.msg-bubble{max-width:72%;padding:12px 16px;font-size:14px;line-height:1.7;}
+.msg.agent .msg-bubble{background:var(--sf);border:1px solid var(--br);color:var(--text);border-radius:0 12px 12px 12px;}
+.msg.user .msg-bubble{background:var(--gold);color:var(--black);font-weight:600;border-radius:12px 0 12px 12px;}
+.msg-time{font-family:'Space Mono',monospace;font-size:8px;color:var(--mu);margin-top:4px;}
+.msg.user .msg-time{text-align:right;}
+.typing-bubble{background:var(--sf);border:1px solid var(--br);padding:14px 16px;border-radius:0 12px 12px 12px;display:flex;gap:5px;align-items:center;}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:var(--mu2);animation:tb 1.2s ease-in-out infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes tb{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.suggestions{padding:0 24px 12px;display:flex;gap:7px;flex-wrap:wrap;}
+.sug-btn{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--br);background:transparent;color:var(--mu2);padding:6px 12px;cursor:pointer;transition:all .2s;}
+.sug-btn:hover{border-color:var(--gold);color:var(--gold);}
+.chat-inp-area{padding:16px 24px;border-top:1px solid var(--br);background:var(--deep);flex-shrink:0;}
+.inp-row{display:flex;gap:10px;align-items:flex-end;}
+.inp-box{flex:1;background:var(--sf);border:1px solid var(--br);color:var(--text);font-family:'Syne',sans-serif;font-size:16px;padding:12px 16px;outline:none;resize:none;min-height:48px;max-height:140px;line-height:1.6;transition:border-color .2s;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+@media(min-width:481px){.inp-box{font-size:14px;}}
+.inp-box:focus{border-color:var(--br2);}
+.inp-box::placeholder{color:var(--mu);}
+.send-btn{background:var(--gold);color:var(--black);border:none;padding:12px 22px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:opacity .2s;flex-shrink:0;height:48px;}
+.send-btn:hover{opacity:.88;}
+.send-btn:disabled{opacity:.4;cursor:not-allowed;}
+.inp-hint{font-family:'Space Mono',monospace;font-size:8px;color:var(--mu);letter-spacing:.08em;margin-top:7px;}
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:400;background:rgba(7,7,7,.97);border-top:1px solid var(--br);padding:8px 0;backdrop-filter:blur(10px);}
+.bnav-items{display:flex;justify-content:space-around;}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;cursor:pointer;text-decoration:none;color:var(--mu);transition:color .2s;}
+.bn-item.active,.bn-item:hover{color:var(--gold);}
+.bn-ico{font-size:18px;}.bn-lbl{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.08em;text-transform:uppercase;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--br);}
+@media(max-width:900px){.chat-sidebar{display:none;}.bnav{display:block;}body{padding-bottom:80px;}.msgs{padding:16px;}.chat-inp-area{padding:12px 16px;}}
+</style>
+</head>
+<body>
+<nav class="bnav">
+  <div class="bnav-items">
+    <a class="bn-item" href="dashboard.html"><div class="bn-ico">◈</div><div class="bn-lbl">Home</div></a>
+    <a class="bn-item" href="agents.html"><div class="bn-ico">🤖</div><div class="bn-lbl">Agents</div></a>
+    <a class="bn-item active" href="agent.html"><div class="bn-ico">💬</div><div class="bn-lbl">Chat</div></a>
+    <a class="bn-item" href="audit.html"><div class="bn-ico">✦</div><div class="bn-lbl">Audit</div></a>
+    <div class="bn-item" onclick="NEXUS.openFB()"><div class="bn-ico">❓</div><div class="bn-lbl">Help</div></div>
+  </div>
+</nav>
+<div class="chat-wrap">
+  <aside class="chat-sidebar">
+    <div class="cs-logo">
+      <div class="cs-logo-txt">Belight <em>Nexus</em></div>
+      <div class="cs-logo-sub">● All agents online</div>
+    </div>
+    <div class="cs-sec">
+      <div class="cs-lbl">Select Agent</div>
+      <div id="agent-list"></div>
+    </div>
+    <div class="cs-bottom">
+      <div class="cs-bottom-lbl">Need human help?</div>
+      <div class="cs-email">adeyinka846@gmail.com</div>
+      <a href="mailto:adeyinka846@gmail.com?subject=Belight Agent Support" class="cs-email-btn">Email Idris →</a>
+    </div>
+  </aside>
+  <div class="chat-main">
+    <div class="chat-hd">
+      <div class="chat-hd-l">
+        <div class="chat-agent-icon" id="hd-icon">✦</div>
+        <div>
+          <div class="chat-agent-name" id="hd-name">Belight Agent</div>
+          <div class="chat-agent-role" id="hd-role">Business Problem Solver</div>
+        </div>
+      </div>
+      <div class="chat-status" id="chat-status"><div class="chat-status-dot"></div>Online · Ready</div>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="suggestions" id="suggestions">
+      <button class="sug-btn" onclick="useSug(this)">How can you help my business?</button>
+      <button class="sug-btn" onclick="useSug(this)">Analyse my customer service problem</button>
+      <button class="sug-btn" onclick="useSug(this)">Help me improve my sales process</button>
+      <button class="sug-btn" onclick="useSug(this)">What AI automation do I need?</button>
+    </div>
+    <div class="chat-inp-area">
+      <div class="inp-row">
+        <textarea class="inp-box" id="inp" placeholder="Describe your business problem or ask anything..." rows="1"></textarea>
+        <button class="send-btn" id="send-btn" onclick="sendMsg()">Send →</button>
+      </div>
+      <div class="inp-hint">Press Enter to send · Shift+Enter for new line · Powered by Claude</div>
+    </div>
+  </div>
+</div>
+<script>
+var user=NEXUS.requireAuth();
+var curAgent=null,history=[],busy=false;
+var AGENTS_MINI=[
+  {id:'belight',icon:'✦',name:'Belight Agent',role:'Business Problem Solver',system:'You are Belight Agent — the flagship AI business consultant for Belight Nexus AI, founded by Idris Adeyinka Aderemi (adeyinka846@gmail.com). You help businesses solve their hardest operational problems with intelligent, practical advice. You think like a world-class consultant — specific, direct, and actionable. Ask clarifying questions when needed. Guide clients toward solutions that could involve Belight AI agents or services where relevant. Keep responses concise and professional.'},
+  {id:'support',icon:'💬',name:'Support AI',role:'Customer Service Agent',system:'You are Support AI by Belight Nexus — a specialist in customer service automation. Help businesses design customer service systems, handle customer inquiries professionally, create response templates, and automate support workflows. Be practical and specific. Ask about their current situation before recommending solutions.'},
+  {id:'sales',icon:'📈',name:'Sales AI',role:'Sales & Revenue Agent',system:'You are Sales AI by Belight Nexus — a specialist in sales strategy, lead qualification, pipeline management, and revenue growth. Help businesses improve their sales processes, qualify leads, write outreach emails, and close more deals. Be direct and results-oriented.'},
+  {id:'marketing',icon:'📢',name:'Marketing AI',role:'Marketing Automation Agent',system:'You are Marketing AI by Belight Nexus — a specialist in marketing strategy, content creation, campaign planning, and audience growth. Help businesses create compelling content, plan campaigns, and grow their audience. Ask about their target market and goals first.'},
+  {id:'hr',icon:'👥',name:'HR AI',role:'Human Resources Agent',system:'You are HR AI by Belight Nexus — a specialist in recruitment, onboarding, team management, and HR processes. Help businesses hire better, onboard faster, and manage teams more effectively. Be practical and people-focused.'},
+  {id:'analytics',icon:'📊',name:'Analytics AI',role:'Business Intelligence Agent',system:'You are Analytics AI by Belight Nexus — a specialist in business data analysis, KPI tracking, and decision-making insights. Help businesses understand their data, track the right metrics, and make smarter decisions. Ask about their current data situation before recommending solutions.'},
+  {id:'finance',icon:'💰',name:'Finance AI',role:'Financial Intelligence Agent',system:'You are Finance AI by Belight Nexus — a specialist in financial management, cash flow, reporting, and business financial health. Help businesses understand their finances, identify opportunities, and avoid pitfalls. Always remind users to verify with qualified accountants for official decisions.'},
+];
+
+if(user)NEXUS.injectNav('agent');
+
+// Build agent list
+var list=document.getElementById('agent-list');
+AGENTS_MINI.forEach(function(a,i){
+  var btn=document.createElement('button');
+  btn.className='agent-btn'+(i===0?' active':'');
+  btn.onclick=function(){selectAgent(a);};
+  btn.innerHTML='<div class="ab-icon">'+a.icon+'</div><div class="ab-info"><div class="ab-name">'+a.name+'</div><div class="ab-role">'+a.role+'</div></div><div class="ab-status"></div>';
+  list.appendChild(btn);
+});
+
+function selectAgent(a){
+  curAgent=a;history=[];
+  document.querySelectorAll('.agent-btn').forEach(function(b,i){b.classList.toggle('active',AGENTS_MINI[i].id===a.id);});
+  document.getElementById('hd-icon').textContent=a.icon;
+  document.getElementById('hd-name').textContent=a.name;
+  document.getElementById('hd-role').textContent=a.role;
+  document.getElementById('msgs').innerHTML='';
+  document.getElementById('suggestions').style.display='';
+  setTimeout(function(){
+    addMsg('agent',a.icon+' Hi! I\'m '+a.name+'. I specialise in '+a.role.toLowerCase()+'. What business challenge can I help you solve today?');
+  },300);
+}
+
+function addMsg(role,text){
+  var msgs=document.getElementById('msgs');
+  var u=NEXUS.getLocal();
+  var ini=u?(u.name||'U').split(' ').map(function(w){return w[0];}).join('').substring(0,2).toUpperCase():'U';
+  var time=new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'});
+  var div=document.createElement('div');
+  div.className='msg '+role;
+  if(role==='agent'){
+    div.innerHTML='<div class="msg-av agent">'+curAgent.icon+'</div><div><div class="msg-bubble">'+escMsg(text)+'</div><div class="msg-time">'+time+'</div></div>';
+  } else {
+    div.innerHTML='<div class="msg-av user">'+ini+'</div><div><div class="msg-bubble">'+escMsg(text)+'</div><div class="msg-time">'+time+'</div></div>';
+  }
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+  if(role==='user')history.push({role:'user',content:text});
+  else history.push({role:'assistant',content:text});
+}
+
+function escMsg(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');}
+
+function addTyping(){
+  var msgs=document.getElementById('msgs');
+  var div=document.createElement('div');div.className='msg agent';div.id='typing-msg';
+  div.innerHTML='<div class="msg-av agent">'+curAgent.icon+'</div><div><div class="typing-bubble"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>';
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){var t=document.getElementById('typing-msg');if(t)t.remove();}
+
+function setStatus(s){
+  var el=document.getElementById('chat-status');
+  var states={ready:'Online · Ready',thinking:'Thinking...',error:'Reconnecting...'};
+  el.innerHTML='<div class="chat-status-dot" style="background:'+(s==='error'?'var(--er)':s==='thinking'?'var(--wa)':'var(--ok)')+'"></div>'+states[s];
+}
+
+
+// ── BELIGHT NEXUS AI — Universal AI Call Handler ─────────────────────────────
+// Handles all AI API calls through /api/claude proxy
+// Works with Qwen, Anthropic, or OpenAI — whichever key is configured
+async function belightAI(messages, system, maxTokens) {
+  try {
+    var res = await fetch('/api/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: messages,
+        system: system || null,
+        max_tokens: maxTokens || 1000
+      })
+    });
+
+    var data = await res.json();
+
+    if(!res.ok || data.error) {
+      // Handle specific error codes
+      if(data.code === 'NO_API_KEY') {
+        return { error: 'setup', message: 'AI service needs setup. Add QWEN_API_KEY to Netlify Environment Variables. Get it free at dashscope.aliyun.com' };
+      }
+      if(data.code === 'INVALID_KEY') {
+        return { error: 'key', message: 'Invalid API key. Check your ' + (data.provider||'AI') + ' key in Netlify Environment Variables.' };
+      }
+      if(data.code === 'RATE_LIMIT') {
+        return { error: 'rate', message: 'Too many requests. Please wait a moment and try again.' };
+      }
+      if(data.code === 'NETWORK_ERROR') {
+        return { error: 'network', message: 'Connection failed. Check your internet and try again.' };
+      }
+      return { error: 'api', message: data.error || 'AI service temporarily unavailable. Please try again.' };
+    }
+
+    // Extract text from response (works with Qwen, Anthropic, OpenAI normalised format)
+    var text = '';
+    if(data.content && Array.isArray(data.content)) {
+      var textBlock = data.content.find(function(c){ return c.type === 'text'; });
+      text = textBlock ? textBlock.text : '';
+    }
+    if(!text) text = data.output?.text || data.choices?.[0]?.message?.content || '';
+
+    return { text: text, provider: data.provider || 'ai' };
+  } catch(e) {
+    return { error: 'network', message: 'Could not reach AI service. Check your internet connection.' };
+  }
+}
+
+async function sendMsg(){
+  if(busy||!curAgent)return;
+  var inp=document.getElementById('inp');
+  var text=inp.value.trim();if(!text)return;
+  inp.value='';inp.style.height='';
+  document.getElementById('suggestions').style.display='none';
+  addMsg('user',text);busy=true;
+  setStatus('thinking');
+  var sendBtn=document.getElementById('send-btn');sendBtn.disabled=true;
+  addTyping();
+  try{
+    var msgs=history.slice(-12).map(function(m){return{role:m.role,content:m.content};});
+    var res=await fetch('/api/claude',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,system:curAgent.system,messages:msgs})});
+    var data=await res.json();
+    removeTyping();
+    if(!res.ok||data.error){
+      var errMsg=data.error||'API error';
+      if(errMsg.indexOf('API key')>-1||errMsg.indexOf('ANTHROPIC')>-1){
+        addMsg('agent','⚠ The AI service needs an API key configured. Ask Idris at adeyinka846@gmail.com to set it up in Netlify environment variables (ANTHROPIC_API_KEY).');
+      } else {
+        addMsg('agent','I had trouble responding. Please try again, or email Idris directly at adeyinka846@gmail.com.');
+      }
+    } else {
+      var reply=data.content&&data.content.find(function(c){return c.type==='text';});
+      addMsg('agent',reply?reply.text:'I had trouble generating a response. Please try again.');
+    }
+  }catch(e){
+    removeTyping();
+    addMsg('agent','Connection issue. Please check your internet connection and try again. For urgent help email adeyinka846@gmail.com.');
+  }
+  busy=false;setStatus('ready');sendBtn.disabled=false;
+}
+
+function useSug(btn){
+  document.getElementById('inp').value=btn.textContent;
+  document.getElementById('suggestions').style.display='none';
+  sendMsg();
+}
+
+// Auto-resize textarea
+document.getElementById('inp').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,140)+'px';});
+document.getElementById('inp').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}});
+
+// Select default agent
+selectAgent(AGENTS_MINI[0]);
+</script>
+</body>
+</html>

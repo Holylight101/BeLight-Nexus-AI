@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI Agents — Belight Nexus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="nexus.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:#070707;color:#E8E4D9;font-family:'Syne',-apple-system,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;padding-top:60px;}
+:root{--gold:#F5C842;--gg:rgba(245,200,66,.1);--gg2:rgba(245,200,66,.05);--black:#070707;--deep:#0C0C10;--sf:#13131A;--sf2:#1A1A24;--br:rgba(245,200,66,.13);--br2:rgba(245,200,66,.35);--text:#E8E4D9;--mu:#6A6660;--mu2:#9A9690;--ok:#4ADE80;--er:#F87171;--bl:#60A5FA;}
+.page{max-width:1180px;margin:0 auto;padding:32px 24px;}
+.hero{text-align:center;padding:40px 0 36px;position:relative;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(245,200,66,.06) 0%,transparent 70%);pointer-events:none;}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid var(--br);padding:7px 16px;margin-bottom:22px;background:var(--gg2);}
+.kdot{width:5px;height:5px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,6vw,68px);font-weight:300;color:#FAFAF8;line-height:.95;margin-bottom:14px;}
+h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:15px;color:var(--mu2);line-height:1.75;max-width:540px;margin:0 auto 28px;}
+.hero-sub strong{color:var(--text);}
+.stats{display:inline-flex;border:1px solid var(--br);}
+.stat{padding:12px 22px;text-align:center;border-right:1px solid var(--br);}
+.stat:last-child{border-right:none;}
+.stat-v{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:2px;}
+.stat-l{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;}
+.filter-btn{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:7px 16px;border:1px solid var(--br);background:transparent;color:var(--mu2);cursor:pointer;transition:all .2s;}
+.filter-btn:hover{border-color:var(--br2);color:var(--text);}
+.filter-btn.active{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:700;}
+.ag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:36px;}
+.ag-card{background:var(--sf);border:1px solid var(--br);padding:0;overflow:hidden;transition:all .3s;cursor:pointer;position:relative;}
+.ag-card:hover{border-color:var(--br2);transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.4);}
+.ag-glow{position:absolute;top:-20px;right:-20px;width:90px;height:90px;border-radius:50%;filter:blur(30px);opacity:.2;pointer-events:none;transition:opacity .3s;}
+.ag-card:hover .ag-glow{opacity:.4;}
+.ag-top{padding:26px 22px 18px;}
+.ag-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.ag-icon{font-size:32px;}
+.ag-online{display:flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);}
+.ag-online-dot{width:4px;height:4px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite;}
+.ag-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#FAFAF8;margin-bottom:5px;}
+.ag-role{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.ag-desc{font-size:12px;line-height:1.75;color:var(--mu2);}
+.ag-caps{padding:0 22px 14px;display:flex;flex-wrap:wrap;gap:5px;}
+.ag-cap{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--br);color:var(--mu2);}
+.ag-foot{padding:12px 22px;border-top:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.15);}
+.ag-cat{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);}
+.ag-deploy-btn{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;background:transparent;border:1px solid var(--br2);color:var(--gold);padding:6px 13px;cursor:pointer;transition:all .2s;}
+.ag-deploy-btn:hover{background:var(--gold);color:var(--black);}
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:800;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--sf);border:1px solid var(--br2);width:min(660px,95vw);max-height:90vh;overflow-y:auto;position:relative;animation:mIn .3s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(.96);}to{opacity:1;transform:scale(1);}}
+.modal-hd{padding:26px;border-bottom:1px solid var(--br);display:flex;align-items:flex-start;gap:18px;}
+.modal-icon{font-size:44px;flex-shrink:0;}
+.modal-hd-name{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.modal-hd-role{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.modal-hd-desc{font-size:13px;color:var(--mu2);line-height:1.7;}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--mu);font-size:22px;cursor:pointer;line-height:1;}
+.modal-close:hover{color:var(--text);}
+.modal-body{padding:26px;}
+.modal-sec{margin-bottom:22px;}
+.modal-sec-title{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.modal-sec-title::after{content:'';flex:1;height:1px;background:var(--br);}
+.modal-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.modal-list li{display:flex;gap:8px;font-size:13px;color:var(--mu2);line-height:1.5;}
+.modal-list li::before{content:'◆';color:var(--gold);font-size:7px;margin-top:4px;flex-shrink:0;}
+.modal-list li strong{color:var(--text);}
+.modal-caps{display:flex;flex-wrap:wrap;gap:6px;}
+.modal-cap{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--br);color:var(--mu2);}
+.impact-box{background:var(--gg);border:1px solid var(--br2);border-left:3px solid var(--gold);padding:14px 18px;font-size:13px;color:var(--text);line-height:1.6;}
+.modal-chat-btn{width:100%;background:var(--gold);color:var(--black);border:none;padding:14px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:opacity .2s;margin-top:8px;display:block;text-align:center;text-decoration:none;}
+.modal-chat-btn:hover{opacity:.88;}
+/* BOTTOM NAV */
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:400;background:rgba(7,7,7,.97);border-top:1px solid var(--br);padding:8px 0;backdrop-filter:blur(10px);}
+.bnav-items{display:flex;justify-content:space-around;}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;cursor:pointer;text-decoration:none;color:var(--mu);transition:color .2s;}
+.bn-item.active,.bn-item:hover{color:var(--gold);}
+.bn-ico{font-size:18px;}.bn-lbl{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.08em;text-transform:uppercase;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--br);}
+@media(max-width:900px){.ag-grid{grid-template-columns:1fr 1fr;}.bnav{display:block;}body{padding-bottom:80px;}.stats{flex-direction:row;flex-wrap:wrap;}}
+@media(max-width:560px){.ag-grid{grid-template-columns:1fr;}.page{padding:20px 16px;}}
+</style>
+</head>
+<body>
+<nav class="bnav">
+  <div class="bnav-items">
+    <a class="bn-item" href="dashboard.html"><div class="bn-ico">◈</div><div class="bn-lbl">Home</div></a>
+    <a class="bn-item active" href="agents.html"><div class="bn-ico">🤖</div><div class="bn-lbl">Agents</div></a>
+    <a class="bn-item" href="agent.html"><div class="bn-ico">💬</div><div class="bn-lbl">Chat</div></a>
+    <a class="bn-item" href="audit.html"><div class="bn-ico">✦</div><div class="bn-lbl">Audit</div></a>
+    <div class="bn-item" onclick="NEXUS.openFB()"><div class="bn-ico">❓</div><div class="bn-lbl">Help</div></div>
+  </div>
+</nav>
+<div class="modal-ov" id="modal" role="dialog" aria-modal="true">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div id="modal-inner"></div>
+  </div>
+</div>
+<div class="page">
+  <div class="hero">
+    <div class="kicker"><div class="kdot"></div>All Agents Online · Powered by Claude</div>
+    <h1>Your AI <em>Workforce.</em><br>13 Specialists.</h1>
+    <p class="hero-sub"><strong>Belight Nexus AI</strong> deploys 13 intelligent agents across every department — customer service, sales, marketing, HR, finance, analytics, and more. Each one works 24/7.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-v">13</div><div class="stat-l">AI Agents</div></div>
+      <div class="stat"><div class="stat-v">24/7</div><div class="stat-l">Always On</div></div>
+      <div class="stat"><div class="stat-v">80%</div><div class="stat-l">Task Reduction</div></div>
+      <div class="stat"><div class="stat-v">∞</div><div class="stat-l">Scalability</div></div>
+    </div>
+  </div>
+  <div class="filters" id="filters">
+    <button class="filter-btn active" onclick="filter('all',this)">All Agents (13)</button>
+    <button class="filter-btn" onclick="filter('operations',this)">Operations</button>
+    <button class="filter-btn" onclick="filter('growth',this)">Growth</button>
+    <button class="filter-btn" onclick="filter('communication',this)">Communication</button>
+    <button class="filter-btn" onclick="filter('intelligence',this)">Intelligence</button>
+  </div>
+  <div class="ag-grid" id="ag-grid"></div>
+</div>
+<script>
+var user=NEXUS.requireAuth();if(user)NEXUS.injectNav('agents');
+var AGENTS=[
+  {id:'support',icon:'💬',name:'Support AI',role:'Customer Service Agent',color:'#60A5FA',cat:'operations',desc:'Handles 80–95% of customer inquiries automatically — 24/7, every channel, any language.',caps:['Auto-reply messages','Ticket categorisation','Escalation routing','Multi-language','WhatsApp / Email / Chat','Knowledge base Q&A'],cases:['E-commerce support','SaaS helpdesk','Service businesses','Any high-volume inbox'],impact:'Handles 500+ messages/day. Reduces response time from hours to seconds.',how:'Support AI reads incoming messages, understands context, checks your knowledge base, and responds professionally — escalating complex cases automatically.'},
+  {id:'sales',icon:'📈',name:'Sales AI',role:'Sales & Revenue Agent',color:'#4ADE80',cat:'growth',desc:'Qualifies leads, follows up automatically, manages your pipeline, and surfaces hot opportunities before they go cold.',caps:['Lead qualification','Auto follow-up','Pipeline management','Proposal drafting','CRM updates','Revenue forecasting'],cases:['B2B sales teams','Agencies','SaaS companies','Freelancers scaling up'],impact:'3x average lead conversion. Never lets a hot lead go cold.',how:'Sales AI monitors your pipeline, scores leads by intent, sends personalised follow-ups, and tells your team exactly who to call next.'},
+  {id:'marketing',icon:'📢',name:'Marketing AI',role:'Marketing Automation Agent',color:'#F472B6',cat:'growth',desc:'Creates campaigns, writes content, segments audiences — your full marketing team in one agent.',caps:['Content generation','Campaign planning','Audience segmentation','Performance analysis','Social media posts','Email campaigns'],cases:['Startups','Digital agencies','E-commerce brands','Content businesses'],impact:'10x content output with consistent brand voice.',how:'Marketing AI learns your brand voice and goals — creates targeted content, schedules campaigns, and reports on what is working.'},
+  {id:'hr',icon:'👥',name:'HR AI',role:'Human Resources Agent',color:'#A78BFA',cat:'operations',desc:'Handles recruitment screening, onboarding, policy Q&A, performance tracking, and HR admin automatically.',caps:['CV screening','Interview scheduling','Onboarding workflows','Policy answers','Leave management','Performance tracking'],cases:['Growing companies','Remote teams','Hiring-heavy businesses','Enterprise HR'],impact:'Cuts recruitment admin by 70%. Faster onboarding, happier teams.',how:'HR AI screens applications, schedules interviews, walks new hires through onboarding, answers policy questions, and keeps records updated.'},
+  {id:'project',icon:'📋',name:'Project Manager AI',role:'Project & Workflow Agent',color:'#FB923C',cat:'operations',desc:'Tracks tasks, monitors deadlines, sends reminders, identifies bottlenecks, and keeps every project on schedule.',caps:['Task tracking','Deadline alerts','Bottleneck detection','Status reports','Team coordination','Risk flagging'],cases:['Agencies','Product teams','Construction','Any project-heavy business'],impact:'40% faster project delivery. Zero missed deadlines.',how:'Project Manager AI monitors all active projects, detects overdue tasks, sends intelligent reminders, and generates daily status reports automatically.'},
+  {id:'finance',icon:'💰',name:'Finance AI',role:'Financial Intelligence Agent',color:'#34D399',cat:'intelligence',desc:'Monitors cash flow, flags anomalies, generates financial reports, and gives you real-time visibility into your finances.',caps:['Cash flow monitoring','Anomaly detection','Financial reporting','Invoice tracking','Budget analysis','Revenue forecasting'],cases:['SMBs','Startups','E-commerce','Any revenue-generating business'],impact:'Saves 3+ hours/week on financial reporting. Catches issues early.',how:'Finance AI connects to your financial data, monitors transactions, generates reports on demand, and flags unusual patterns in real time.'},
+  {id:'analytics',icon:'📊',name:'Analytics AI',role:'Business Intelligence Agent',color:'#60A5FA',cat:'intelligence',desc:'Turns your business data into actionable insights. Surfaces what is working, what is not, and what to do next.',caps:['Data analysis','Trend detection','KPI monitoring','Competitive insights','Predictive analytics','Custom reports'],cases:['Data-driven businesses','Marketing teams','Operations managers','CEOs needing clarity'],impact:'Decisions made 5x faster with clear AI-generated insights.',how:'Analytics AI processes your business data, identifies meaningful patterns, generates clear insight reports, and alerts you when something important changes.'},
+  {id:'whatsapp',icon:'💚',name:'WhatsApp AI',role:'WhatsApp Business Agent',color:'#4ADE80',cat:'communication',desc:'Runs your WhatsApp Business automatically — replies, bookings, order updates, bulk messaging.',caps:['Auto-reply','Order updates','Booking management','Bulk messaging','Media sending','Lead capture'],cases:['Retail businesses','Restaurants','Service providers','Any WhatsApp-heavy business'],impact:'Handle 10x more WhatsApp conversations with zero extra staff.',how:'WhatsApp AI reads incoming messages, understands context, and responds intelligently — or hands off to a human when needed.'},
+  {id:'telegram',icon:'✈️',name:'Telegram AI',role:'Telegram Automation Agent',color:'#60A5FA',cat:'communication',desc:'Automates your Telegram channels and groups — customer support, community management, announcements, lead generation.',caps:['Bot automation','Channel management','Group moderation','Broadcast messages','Lead capture','Support tickets'],cases:['Tech companies','Crypto communities','Media brands','Community-led businesses'],impact:'Manage communities of 10,000+ members automatically.',how:'Telegram AI runs your Telegram presence — responding to members, moderating groups, sending announcements, and capturing leads.'},
+  {id:'slack',icon:'⚡',name:'Slack AI',role:'Internal Productivity Agent',color:'#A78BFA',cat:'communication',desc:'Your intelligent team assistant inside Slack — answers questions, summarises threads, generates reports, and automates workflows.',caps:['Thread summarisation','Q&A answering','Report generation','Task creation','Meeting prep','Workflow automation'],cases:['Remote teams','Tech companies','Agencies','Any Slack-powered organisation'],impact:'Save 2+ hours per team member per day on internal communication.',how:'Slack AI monitors your workspace, answers team questions, summarises long threads, generates reports when asked, and automates repetitive tasks.'},
+  {id:'website',icon:'🌐',name:'Website AI',role:'Website Chatbot Agent',color:'#F5C842',cat:'communication',desc:'An intelligent chatbot for your website that converts visitors into leads, answers product questions, and books meetings 24/7.',caps:['Lead capture','Product Q&A','Meeting booking','Visitor qualification','Live handoff','Analytics'],cases:['SaaS websites','E-commerce','Service businesses','Any website with visitors'],impact:'Convert 40% more website visitors into qualified leads.',how:'Website AI greets visitors intelligently, answers their questions, qualifies them as leads, captures their details, and books meetings — without you being online.'},
+  {id:'voice',icon:'🎙️',name:'Voice AI',role:'Voice Interaction Agent',color:'#FB923C',cat:'intelligence',desc:'Handles voice calls, transcribes conversations, extracts key information, and generates call summaries automatically.',caps:['Call transcription','Voice Q&A','Call summarisation','Action item extraction','Multi-language','CRM integration'],cases:['Sales teams','Support centres','Consultants','Any call-heavy business'],impact:'Never lose important information from a call again.',how:'Voice AI transcribes calls in real time, identifies key topics and action items, generates structured summaries, and pushes everything to your CRM after every call.'},
+  {id:'multilang',icon:'🌍',name:'Multi-Language AI',role:'Global Communication Agent',color:'#34D399',cat:'communication',desc:'Communicates fluently in 50+ languages — breaking language barriers so you can serve customers anywhere in the world.',caps:['50+ languages','Real-time translation','Localised responses','Cultural adaptation','Document translation','Multilingual support'],cases:['Global businesses','Export companies','International e-commerce','African businesses expanding globally'],impact:'Serve any market in any language, instantly.',how:'Multi-Language AI detects incoming language, translates and responds fluently, adapts tone for cultural context, and ensures your brand sounds professional in every market.'}
+];
+
+function renderAgents(filter){
+  var grid=document.getElementById('ag-grid');
+  var list=filter==='all'?AGENTS:AGENTS.filter(function(a){return a.cat===filter;});
+  grid.innerHTML=list.map(function(a){
+    return '<div class="ag-card" onclick="openModal(\''+a.id+'\')" tabindex="0" role="button" aria-label="View '+a.name+'">'+
+      '<div class="ag-glow" style="background:'+a.color+'"></div>'+
+      '<div class="ag-top"><div class="ag-hd"><div class="ag-icon">'+a.icon+'</div><div class="ag-online"><div class="ag-online-dot"></div>Online</div></div>'+
+      '<div class="ag-name">'+a.name+'</div><div class="ag-role">'+a.role+'</div><div class="ag-desc">'+a.desc+'</div></div>'+
+      '<div class="ag-caps">'+a.caps.slice(0,4).map(function(c){return '<span class="ag-cap">'+c+'</span>';}).join('')+
+      (a.caps.length>4?'<span class="ag-cap">+'+(a.caps.length-4)+' more</span>':'')+'</div>'+
+      '<div class="ag-foot"><div class="ag-cat">'+a.cat+'</div>'+
+      '<button class="ag-deploy-btn" onclick="event.stopPropagation();openModal(\''+a.id+'\')">Deploy →</button></div>'+
+    '</div>';
+  }).join('');
+  grid.querySelectorAll('.ag-card').forEach(function(c){
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}});
+  });
+}
+
+function filter(f,btn){
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');renderAgents(f);
+}
+
+function openModal(id){
+  var a=AGENTS.find(function(x){return x.id===id;});if(!a)return;
+  document.getElementById('modal-inner').innerHTML=
+    '<div class="modal-hd"><div class="modal-icon">'+a.icon+'</div><div><div class="modal-hd-name">'+a.name+'</div><div class="modal-hd-role">'+a.role+'</div><div class="modal-hd-desc">'+a.desc+'</div></div></div>'+
+    '<div class="modal-body">'+
+    '<div class="modal-sec"><div class="modal-sec-title">How It Works</div><p style="font-size:13px;line-height:1.8;color:var(--mu2)">'+a.how+'</p></div>'+
+    '<div class="modal-sec"><div class="modal-sec-title">Capabilities</div><div class="modal-caps">'+a.caps.map(function(c){return '<span class="modal-cap">'+c+'</span>';}).join('')+'</div></div>'+
+    '<div class="modal-sec"><div class="modal-sec-title">Best For</div><ul class="modal-list">'+a.cases.map(function(u){return '<li>'+u+'</li>';}).join('')+'</ul></div>'+
+    '<div class="modal-sec"><div class="modal-sec-title">Expected Impact</div><div class="impact-box">'+a.impact+'</div></div>'+
+    '<a href="agent.html" class="modal-chat-btn">Start Conversation with '+a.name+' →</a>'+
+    '<div style="text-align:center;margin-top:10px;font-size:11px;color:var(--mu)">Or deploy this agent for your business: <a href="mailto:adeyinka846@gmail.com?subject=Deploy '+encodeURIComponent(a.name)+'" style="color:var(--gold)">adeyinka846@gmail.com</a></div>'+
+    '</div>';
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+renderAgents('all');
+</script>
+</body>
+</html>

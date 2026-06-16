@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Growth Engine — Belight Nexus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="nexus.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:#070707;color:#E8E4D9;font-family:'Syne',-apple-system,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;padding-top:60px;}
+:root{--gold:#F5C842;--gg:rgba(245,200,66,.1);--gg2:rgba(245,200,66,.05);--black:#070707;--deep:#0C0C10;--sf:#13131A;--sf2:#1A1A24;--br:rgba(245,200,66,.13);--br2:rgba(245,200,66,.35);--text:#E8E4D9;--mu:#6A6660;--mu2:#9A9690;--ok:#4ADE80;--er:#F87171;--bl:#60A5FA;--pu:#A78BFA;--wa:#FBBF24;
+--li:#0A66C2;--tw:#000;--ig:#E1306C;--fb:#1877F2;--rd:#FF4500;--ih:#E86339;}
+.page{max-width:1180px;margin:0 auto;padding:28px 24px 80px;}
+.ph{margin-bottom:28px;}
+.ph-ey{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.ph-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,44px);font-weight:300;color:var(--text);line-height:1.1;}
+.ph-title em{font-style:italic;color:var(--gold);}
+.ph-sub{font-size:13px;color:var(--mu2);margin-top:6px;line-height:1.7;}
+.tabs{display:flex;gap:2px;margin-bottom:28px;flex-wrap:wrap;}
+.tab{padding:10px 20px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:var(--sf);border:1px solid var(--br);color:var(--mu);cursor:pointer;transition:all .2s;}
+.tab:hover{border-color:var(--br2);color:var(--text);}
+.tab.active{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:700;}
+.view{display:none;}
+.view.active{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+/* GENERATOR */
+.gen-layout{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start;}
+.ctrl-panel{background:var(--sf);border:1px solid var(--br);padding:22px;position:sticky;top:76px;}
+.cp-title{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+.plat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:18px;}
+.plat-btn{background:var(--sf2);border:1px solid var(--br);padding:9px 6px;cursor:pointer;transition:all .2s;text-align:center;user-select:none;}
+.plat-btn:hover{border-color:var(--br2);}
+.plat-btn.sel{border-width:2px;}
+.plat-btn[data-p="linkedin"].sel{border-color:var(--li);background:rgba(10,102,194,.1);}
+.plat-btn[data-p="twitter"].sel{border-color:#aaa;background:rgba(200,200,200,.08);}
+.plat-btn[data-p="instagram"].sel{border-color:var(--ig);background:rgba(225,48,108,.1);}
+.plat-btn[data-p="facebook"].sel{border-color:var(--fb);background:rgba(24,119,242,.1);}
+.plat-btn[data-p="reddit"].sel{border-color:var(--rd);background:rgba(255,69,0,.1);}
+.plat-btn[data-p="indiehackers"].sel{border-color:var(--ih);background:rgba(232,99,57,.1);}
+.plat-icon{font-size:16px;display:block;margin-bottom:3px;}
+.plat-name{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu2);}
+.field{margin-bottom:14px;}
+.flbl{display:block;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin-bottom:6px;}
+.fsel{width:100%;background:var(--sf2);border:1px solid var(--br);color:var(--text);font-family:'Syne',sans-serif;font-size:13px;padding:10px 13px;outline:none;-webkit-appearance:none;cursor:pointer;transition:border-color .2s;}
+.fsel:focus{border-color:var(--br2);}
+.finp{width:100%;background:var(--sf2);border:1px solid var(--br);color:var(--text);font-family:'Syne',sans-serif;font-size:13px;padding:10px 13px;outline:none;-webkit-appearance:none;transition:border-color .2s;}
+.finp:focus{border-color:var(--br2);}
+.finp::placeholder{color:var(--mu);}
+textarea.finp{resize:vertical;min-height:72px;line-height:1.6;}
+.tone-row{display:flex;gap:5px;flex-wrap:wrap;}
+.tone-btn{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--br);background:transparent;color:var(--mu2);cursor:pointer;transition:all .2s;}
+.tone-btn:hover{border-color:var(--br2);color:var(--text);}
+.tone-btn.sel{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:700;}
+.btn-gen{width:100%;background:var(--gold);color:var(--black);border:none;padding:13px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:opacity .2s;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-gen:hover{opacity:.88;}
+.btn-gen:disabled{opacity:.4;cursor:not-allowed;}
+.ring{display:inline-block;width:13px;height:13px;border:2px solid rgba(0,0,0,.3);border-top-color:#000;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.btn-all{width:100%;background:transparent;border:1px solid var(--br2);color:var(--gold);padding:10px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:8px;}
+.btn-all:hover{background:var(--gg);}
+.results-panel{display:flex;flex-direction:column;gap:12px;}
+.empty-state{background:var(--sf);border:1px solid var(--br);padding:52px 28px;text-align:center;}
+.empty-icon{font-size:36px;margin-bottom:14px;}
+.empty-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--text);margin-bottom:8px;}
+.empty-sub{font-size:13px;color:var(--mu2);line-height:1.7;}
+.post-card{background:var(--sf);border:1px solid var(--br);overflow:hidden;transition:border-color .2s;}
+.post-card:hover{border-color:var(--br2);}
+.post-card-hd{padding:13px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--br);}
+.post-plat{display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.post-plat-badge{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.post-meta{font-family:'Space Mono',monospace;font-size:9px;color:var(--mu);letter-spacing:.06em;}
+.post-body{padding:16px;}
+.post-text{font-size:13px;line-height:1.8;color:var(--text);white-space:pre-wrap;word-break:break-word;}
+.post-tags{margin-top:10px;font-size:13px;color:var(--gold);line-height:1.6;font-weight:600;}
+.post-actions{padding:10px 16px;border-top:1px solid var(--br);display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+.post-char{margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;color:var(--mu);}
+.post-char.over{color:var(--er);}
+.btn-copy{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:transparent;border:1px solid var(--br);color:var(--mu2);padding:6px 12px;cursor:pointer;transition:all .2s;}
+.btn-copy:hover{border-color:var(--gold);color:var(--gold);}
+.btn-copy.copied{background:rgba(74,222,128,.1);border-color:var(--ok);color:var(--ok);}
+.btn-save-post{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:transparent;border:1px solid var(--br);color:var(--mu2);padding:6px 12px;cursor:pointer;transition:all .2s;}
+.btn-save-post:hover{border-color:var(--br2);color:var(--text);}
+.btn-save-post.saved{border-color:var(--gold);color:var(--gold);}
+.post-tip{padding:9px 16px;background:rgba(245,200,66,.04);border-top:1px solid var(--br);font-size:11px;color:var(--mu2);line-height:1.6;}
+.post-tip strong{color:var(--gold);}
+/* OUTREACH */
+.tracker-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-bottom:20px;}
+.ts-card{background:var(--sf);border:1px solid var(--br);padding:16px;text-align:center;}
+.ts-val{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:3px;}
+.ts-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);}
+.add-lead-wrap{background:var(--sf);border:1px solid var(--br);padding:20px;margin-bottom:20px;}
+.add-lead-title{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.lead-form-row{display:flex;gap:8px;flex-wrap:wrap;}
+.lead-form-row .field{flex:1;min-width:130px;}
+.btn-add{background:var(--gold);color:var(--black);border:none;padding:10px 20px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:opacity .2s;white-space:nowrap;align-self:flex-end;height:40px;}
+.btn-add:hover{opacity:.88;}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-bottom:20px;}
+.p-col{background:var(--sf);border:1px solid var(--br);}
+.p-col-hd{padding:10px 12px;border-bottom:1px solid var(--br);font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;}
+.p-cnt{background:var(--gold);color:var(--black);font-size:7px;font-weight:700;padding:1px 5px;}
+.p-items{padding:7px;display:flex;flex-direction:column;gap:5px;min-height:90px;}
+.lead-card{background:var(--sf2);border:1px solid var(--br);padding:9px 10px;cursor:pointer;transition:border-color .2s;}
+.lead-card:hover{border-color:var(--br2);}
+.lc-name{font-size:11px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.lc-co{font-size:10px;color:var(--mu2);margin-bottom:3px;}
+.lc-plat{font-family:'Space Mono',monospace;font-size:8px;color:var(--mu);}
+.lc-btns{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;}
+.lc-btn{font-size:8px;background:var(--gold);border:none;color:var(--black);padding:2px 7px;cursor:pointer;font-family:'Space Mono',monospace;font-weight:700;}
+.lc-btn.ghost{background:transparent;border:1px solid var(--br);color:var(--mu2);}
+.lc-btn.del{background:transparent;border:1px solid rgba(248,113,113,.2);color:var(--er);}
+/* STRATEGY */
+.strat-grid{display:flex;flex-direction:column;gap:12px;}
+.strat-card{background:var(--sf);border:1px solid var(--br);padding:26px;}
+.strat-title{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.strat-body{font-size:14px;line-height:1.85;color:var(--mu2);}
+.strat-body strong{color:var(--text);}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--br);}
+@media(max-width:1000px){.gen-layout{grid-template-columns:1fr;}.ctrl-panel{position:static;}}
+@media(max-width:768px){.pipeline{grid-template-columns:1fr 1fr;}.tracker-stats{grid-template-columns:1fr 1fr 1fr;}.lead-form-row{flex-direction:column;}.tabs{gap:4px;}.tab{font-size:9px;padding:8px 12px;}}
+@media(max-width:480px){.pipeline{grid-template-columns:1fr;}.tracker-stats{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="ph">
+    <div class="ph-ey">📣 Founder Only — Growth Engine</div>
+    <h1 class="ph-title">Social Media &amp; <em>Client Outreach</em></h1>
+    <p class="ph-sub">Generate ready-to-post content for all 6 platforms. Track every client lead from first contact to signed deal.</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" onclick="switchTab('generator')">✦ Content Generator</button>
+    <button class="tab" onclick="switchTab('saved')">📁 Saved Posts</button>
+    <button class="tab" onclick="switchTab('outreach')">🎯 Outreach Tracker</button>
+    <button class="tab" onclick="switchTab('strategy')">🧠 Strategy Guide</button>
+  </div>
+
+  <!-- GENERATOR -->
+  <div class="view active" id="view-generator">
+    <div class="gen-layout">
+      <div class="ctrl-panel">
+        <div class="cp-title">⚙ Configure Post</div>
+        <div class="field">
+          <label class="flbl">Select Platforms</label>
+          <div class="plat-grid" id="plat-grid">
+            <div class="plat-btn sel" data-p="linkedin" onclick="togglePlat(this)" tabindex="0"><span class="plat-icon">💼</span><span class="plat-name">LinkedIn</span></div>
+            <div class="plat-btn" data-p="twitter" onclick="togglePlat(this)" tabindex="0"><span class="plat-icon">𝕏</span><span class="plat-name">Twitter</span></div>
+            <div class="plat-btn" data-p="instagram" onclick="togglePlat(this)" tabindex="0"><span class="plat-icon">📸</span><span class="plat-name">Instagram</span></div>
+            <div class="plat-btn" data-p="facebook" onclick="togglePlat(this)" tabindex="0"><span class="plat-icon">📘</span><span class="plat-name">Facebook</span></div>
+            <div class="plat-btn" data-p="reddit" onclick="togglePlat(this)" tabindex="0"><span class="plat-icon">🤖</span><span class="plat-name">Reddit</span></div>
+            <div class="plat-btn" data-p="indiehackers" onclick="togglePlat(this)" tabindex="0"><span class="plat-icon">⚡</span><span class="plat-name">IndieHackers</span></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="flbl" for="content-type">Content Type</label>
+          <select class="fsel" id="content-type">
+            <optgroup label="Company & Brand"><option value="company-intro">Company Introduction</option><option value="founder-story">Founder Story — Building Belight</option><option value="vision">Big Vision — 100-year mission</option><option value="product-launch">Product / Feature Announcement</option></optgroup>
+            <optgroup label="Value & Education"><option value="ai-tip">AI Business Tip</option><option value="problem-solution">Problem → Solution story</option><option value="myth-bust">AI Myth Busting</option><option value="case-study">Client Result / Case Study</option><option value="how-it-works">How Belight Works</option></optgroup>
+            <optgroup label="Engagement"><option value="hot-take">Bold AI Hot Take</option><option value="behind-scenes">Behind the Scenes — Building Belight</option><option value="free-audit-cta">Free Audit CTA</option><option value="poll">Poll / Discussion Question</option></optgroup>
+            <optgroup label="Platform-Specific"><option value="thread">Twitter / X Thread</option><option value="reddit-post">Reddit Community Post</option><option value="ih-milestone">IndieHackers Milestone Update</option><option value="ig-carousel">Instagram Carousel Concept</option></optgroup>
+          </select>
+        </div>
+        <div class="field">
+          <label class="flbl" for="topic-inp">Context / Topic <span style="color:var(--mu);font-size:8px">(optional)</span></label>
+          <textarea class="finp" id="topic-inp" rows="3" placeholder="e.g. A business reduced customer complaints by 80% using AI, or share your latest milestone building Belight..."></textarea>
+        </div>
+        <div class="field">
+          <label class="flbl">Tone</label>
+          <div class="tone-row">
+            <button class="tone-btn sel" data-t="Professional" onclick="pickTone(this)">Professional</button>
+            <button class="tone-btn" data-t="Bold & Direct" onclick="pickTone(this)">Bold</button>
+            <button class="tone-btn" data-t="Conversational" onclick="pickTone(this)">Casual</button>
+            <button class="tone-btn" data-t="Inspiring & Visionary" onclick="pickTone(this)">Visionary</button>
+            <button class="tone-btn" data-t="Educational" onclick="pickTone(this)">Educational</button>
+            <button class="tone-btn" data-t="Witty & Engaging" onclick="pickTone(this)">Witty</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="flbl">Options</label>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--mu2)"><input type="checkbox" id="opt-hashtags" checked style="accent-color:var(--gold)"> Include hashtags</label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--mu2)"><input type="checkbox" id="opt-emoji" checked style="accent-color:var(--gold)"> Include emojis</label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--mu2)"><input type="checkbox" id="opt-cta" checked style="accent-color:var(--gold)"> Include CTA</label>
+          </div>
+        </div>
+        <button class="btn-gen" id="gen-btn" onclick="generateContent()"><span id="gen-txt">✦ Generate Posts</span></button>
+        <button class="btn-all" onclick="selectAll();generateContent()">⚡ All 6 Platforms At Once</button>
+      </div>
+      <div class="results-panel" id="results-panel">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">✦</div>
+          <div class="empty-title">Your posts appear here</div>
+          <div class="empty-sub">Select platforms, choose content type, set tone — then click Generate. Each post is written specifically for that platform's audience.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED -->
+  <div class="view" id="view-saved">
+    <div id="saved-list"><div style="background:var(--sf);border:1px solid var(--br);padding:40px;text-align:center;font-size:13px;color:var(--mu2)">No saved posts yet. Generate content and click Save Post to build your library.</div></div>
+  </div>
+
+  <!-- OUTREACH -->
+  <div class="view" id="view-outreach">
+    <div class="tracker-stats">
+      <div class="ts-card"><div class="ts-val" id="ts-total">0</div><div class="ts-lbl">Total Leads</div></div>
+      <div class="ts-card"><div class="ts-val" id="ts-contacted">0</div><div class="ts-lbl">Contacted</div></div>
+      <div class="ts-card"><div class="ts-val" id="ts-replied">0</div><div class="ts-lbl">Replied</div></div>
+      <div class="ts-card"><div class="ts-val" id="ts-meeting">0</div><div class="ts-lbl">Meetings</div></div>
+      <div class="ts-card"><div class="ts-val" id="ts-won">0</div><div class="ts-lbl">Clients Won</div></div>
+    </div>
+    <div class="add-lead-wrap">
+      <div class="add-lead-title">+ Add New Lead</div>
+      <div class="lead-form-row">
+        <div class="field"><label class="flbl">Name *</label><input class="finp" id="l-name" type="text" placeholder="Amaka Okonkwo"></div>
+        <div class="field"><label class="flbl">Company *</label><input class="finp" id="l-co" type="text" placeholder="Zenith Logistics"></div>
+        <div class="field"><label class="flbl">Email</label><input class="finp" id="l-email" type="email" placeholder="amaka@company.com"></div>
+        <div class="field"><label class="flbl">Found Via</label>
+          <select class="fsel" id="l-plat"><option>LinkedIn</option><option>Twitter/X</option><option>Instagram</option><option>Facebook</option><option>Reddit</option><option>IndieHackers</option><option>Referral</option><option>Audit</option><option>Direct Email</option></select>
+        </div>
+        <div class="field"><label class="flbl">Their Problem</label><input class="finp" id="l-problem" type="text" placeholder="Customer service overload..."></div>
+        <button class="btn-add" onclick="addLead()">+ Add Lead</button>
+      </div>
+    </div>
+    <div class="pipeline" id="pipeline">
+      <div class="p-col"><div class="p-col-hd" style="color:var(--mu2)">🎯 Identified<span class="p-cnt" id="cnt-0">0</span></div><div class="p-items" id="col-0"></div></div>
+      <div class="p-col"><div class="p-col-hd" style="color:var(--bl)">✉ Contacted<span class="p-cnt" id="cnt-1">0</span></div><div class="p-items" id="col-1"></div></div>
+      <div class="p-col"><div class="p-col-hd" style="color:var(--gold)">💬 Replied<span class="p-cnt" id="cnt-2">0</span></div><div class="p-items" id="col-2"></div></div>
+      <div class="p-col"><div class="p-col-hd" style="color:var(--pu)">📞 Meeting<span class="p-cnt" id="cnt-3">0</span></div><div class="p-items" id="col-3"></div></div>
+      <div class="p-col"><div class="p-col-hd" style="color:var(--ok)">✓ Won<span class="p-cnt" id="cnt-4">0</span></div><div class="p-items" id="col-4"></div></div>
+    </div>
+  </div>
+
+  <!-- STRATEGY -->
+  <div class="view" id="view-strategy">
+    <div class="strat-grid">
+      <div class="strat-card"><div class="strat-title">💼 LinkedIn — Your #1 Client Channel</div><div class="strat-body">Post <strong>3× per week minimum</strong>. Content mix: 40% educational AI tips, 30% social proof and results, 20% founder journey, 10% direct CTA.<br><br><strong>Best post types:</strong> "I automated X for a business — here's what happened" · "5 things I learned building Belight Nexus AI in Nigeria" · Before vs After AI results · Polls about business problems.<br><br><strong>Key hashtags:</strong> #AIForBusiness #BusinessAutomation #NigeriaTech #AfricanStartups #BelightNexusAI #AIAgents #WorkflowAutomation</div></div>
+      <div class="strat-card"><div class="strat-title">𝕏 Twitter/X — Build Your Voice Fast</div><div class="strat-body">Tweet <strong>3–5× daily</strong>. Mix quick AI tips (engagement), behind-the-scenes building (trust), hot takes on AI (drives debate), and threads (go viral).<br><br><strong>Thread ideas:</strong> "How I built an AI agent that handles 500 messages/day [thread]" · "10 business problems AI solves better than humans" · "Building Belight Nexus AI from Nigeria — week 1 update"<br><br><strong>Reply strategy:</strong> Reply to AI founders, tech journalists, and business owners every single day. Visibility compounds.</div></div>
+      <div class="strat-card"><div class="strat-title">📸 Instagram — Visual Brand Building</div><div class="strat-body">Post <strong>4× per week + Stories daily</strong>. Best content: carousel posts (educational slideshows perform best), quote graphics, before/after AI transformation visuals, Reels showing Belight in action.<br><br><strong>Carousel ideas:</strong> "5 Signs Your Business Needs AI [swipe]" · "How Belight Nexus Works in 6 Steps" · "AI Myths Debunked"<br><br><strong>Stories:</strong> Daily polls ("Does your team do this manually?"), behind-the-scenes, client quotes, countdowns.</div></div>
+      <div class="strat-card"><div class="strat-title">🤖 Reddit — Community-First Growth</div><div class="strat-body">Reddit hates direct promotion. <strong>Give genuine value first, always.</strong> Mention Belight only when directly relevant.<br><br><strong>Best subreddits:</strong> r/entrepreneur · r/smallbusiness · r/AItools · r/startups · r/Nigeria · r/digitalnomad<br><br><strong>Post formats that work:</strong> "I built an AI system for a local business — here's what I learned" · "AMA: AI automation for small businesses" · Sharing case studies as honest stories, not ads.</div></div>
+      <div class="strat-card"><div class="strat-title">⚡ IndieHackers — Founder Community Gold</div><div class="strat-body">Post <strong>weekly updates as a founder building in public</strong>. The community loves transparency and real numbers.<br><br><strong>Must-do:</strong> Create a Belight product page · Post weekly "building in public" updates · Share revenue milestones (even $0 → $1 is a milestone) · Comment on other founders' posts daily.<br><br><strong>Post titles that work:</strong> "From 0 to first $500 building an AI company in Nigeria" · "How I built Belight Nexus AI with no funding" · "Week 3: 5 leads, 1 strategy call booked"</div></div>
+      <div class="strat-card" style="background:var(--gold);border-color:var(--gold)"><div class="strat-title" style="color:rgba(0,0,0,.5)">The #1 Rule For All Platforms</div><div class="strat-body" style="color:var(--black)"><strong style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;line-height:1.3;display:block">Post consistently for 90 days before judging results. One viral post won't save you. 90 days of consistent, valuable content will build an audience that sends you clients on autopilot.</strong></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var user=NEXUS.requireAuth();
+if(user){
+  // Founder gate — check char sum + email pattern
+  function isFounderEmail(e){if(!e)return false;var s=0;for(var i=0;i<e.length;i++)s+=e.charCodeAt(i);return s===1951&&e.indexOf('@gmail')>-1&&e.indexOf('adeyinka')>-1;}
+  if(!isFounderEmail(user.email)){window.location.href='dashboard.html';} else {NEXUS.injectNav('social');}
+}
+
+var selPlatforms=['linkedin'],selTone='Professional',savedPosts=[],leads=[];
+try{savedPosts=JSON.parse(localStorage.getItem('bl_saved_posts')||'[]');}catch(e){}
+try{leads=JSON.parse(localStorage.getItem('bl_leads')||'[]');}catch(e){}
+
+var PLAT_CFG={
+  linkedin:{name:'LinkedIn',icon:'💼',color:'#0A66C2',limit:3000,limitLbl:'3,000 chars',audience:'Business professionals, CEOs, founders, decision-makers',style:'Professional, story-driven, generous line breaks. 3-5 hashtags at end. Can be longer.'},
+  twitter:{name:'Twitter/X',icon:'𝕏',color:'#555',limit:280,limitLbl:'280 chars',audience:'Tech community, founders, general public',style:'Short and punchy. One powerful idea. For threads: numbered format. 1-2 hashtags max.'},
+  instagram:{name:'Instagram',icon:'📸',color:'#E1306C',limit:2200,limitLbl:'2,200 chars',audience:'Visual audience, younger demographics, business owners',style:'Hook in first line. Describe visuals for the image. 10-15 hashtags. Emojis encouraged.'},
+  facebook:{name:'Facebook',icon:'📘',color:'#1877F2',limit:63206,limitLbl:'No limit',audience:'General business owners, local businesses, groups',style:'Conversational and community-oriented. Ask questions to drive comments.'},
+  reddit:{name:'Reddit',icon:'🤖',color:'#FF4500',limit:40000,limitLbl:'Community post',audience:'Tech-savvy, skeptical, value-first community',style:'NEVER be salesy. Lead with genuine value and story. Only mention Belight naturally if truly relevant.'},
+  indiehackers:{name:'IndieHackers',icon:'⚡',color:'#E86339',limit:10000,limitLbl:'Milestone post',audience:'Indie founders, bootstrappers, builders',style:'Transparent and numbers-driven. Share real struggles and wins. Build-in-public tone.'}
+};
+
+function switchTab(id){
+  var map={generator:0,saved:1,outreach:2,strategy:3};
+  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('active',i===map[id]);});
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
+  document.getElementById('view-'+id).classList.add('active');
+  if(id==='saved')renderSaved();
+  if(id==='outreach')renderPipeline();
+}
+
+function togglePlat(el){
+  var p=el.getAttribute('data-p');
+  el.classList.toggle('sel');
+  var s=el.classList.contains('sel');
+  el.setAttribute('aria-checked',s?'true':'false');
+  if(s){if(selPlatforms.indexOf(p)<0)selPlatforms.push(p);}
+  else{selPlatforms=selPlatforms.filter(function(x){return x!==p;});}
+}
+function selectAll(){
+  selPlatforms=['linkedin','twitter','instagram','facebook','reddit','indiehackers'];
+  document.querySelectorAll('.plat-btn').forEach(function(b){b.classList.add('sel');});
+}
+function pickTone(btn){
+  document.querySelectorAll('.tone-btn').forEach(function(b){b.classList.remove('sel');});
+  btn.classList.add('sel');selTone=btn.getAttribute('data-t');
+}
+
+
+// ── BELIGHT NEXUS AI — Universal AI Call Handler ─────────────────────────────
+// Handles all AI API calls through /api/claude proxy
+// Works with Qwen, Anthropic, or OpenAI — whichever key is configured
+async function belightAI(messages, system, maxTokens) {
+  try {
+    var res = await fetch('/api/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: messages,
+        system: system || null,
+        max_tokens: maxTokens || 1000
+      })
+    });
+
+    var data = await res.json();
+
+    if(!res.ok || data.error) {
+      // Handle specific error codes
+      if(data.code === 'NO_API_KEY') {
+        return { error: 'setup', message: 'AI service needs setup. Add QWEN_API_KEY to Netlify Environment Variables. Get it free at dashscope.aliyun.com' };
+      }
+      if(data.code === 'INVALID_KEY') {
+        return { error: 'key', message: 'Invalid API key. Check your ' + (data.provider||'AI') + ' key in Netlify Environment Variables.' };
+      }
+      if(data.code === 'RATE_LIMIT') {
+        return { error: 'rate', message: 'Too many requests. Please wait a moment and try again.' };
+      }
+      if(data.code === 'NETWORK_ERROR') {
+        return { error: 'network', message: 'Connection failed. Check your internet and try again.' };
+      }
+      return { error: 'api', message: data.error || 'AI service temporarily unavailable. Please try again.' };
+    }
+
+    // Extract text from response (works with Qwen, Anthropic, OpenAI normalised format)
+    var text = '';
+    if(data.content && Array.isArray(data.content)) {
+      var textBlock = data.content.find(function(c){ return c.type === 'text'; });
+      text = textBlock ? textBlock.text : '';
+    }
+    if(!text) text = data.output?.text || data.choices?.[0]?.message?.content || '';
+
+    return { text: text, provider: data.provider || 'ai' };
+  } catch(e) {
+    return { error: 'network', message: 'Could not reach AI service. Check your internet connection.' };
+  }
+}
+
+async function generateContent(){
+  if(selPlatforms.length===0){NEXUS.toast('Select at least one platform.','warning');return;}
+  var btn=document.getElementById('gen-btn'),txt=document.getElementById('gen-txt');
+  btn.disabled=true;txt.innerHTML='<span class="ring"></span> Generating...';
+  var panel=document.getElementById('results-panel');
+  panel.innerHTML='';
+  selPlatforms.forEach(function(p){
+    var cfg=PLAT_CFG[p];if(!cfg)return;
+    var ph=document.createElement('div');ph.className='post-card';ph.id='ph-'+p;ph.style.opacity='.45';
+    ph.innerHTML='<div class="post-card-hd"><div class="post-plat"><div class="post-plat-badge" style="background:'+cfg.color+'20">'+cfg.icon+'</div>'+cfg.name+'</div><div class="post-meta">Generating...</div></div><div class="post-body"><div style="background:var(--sf2);height:70px;display:flex;align-items:center;justify-content:center;border:1px solid var(--br)"><span style="font-family:\'Space Mono\',monospace;font-size:10px;color:var(--mu)">Writing your post...</span></div></div>';
+    panel.appendChild(ph);
+  });
+  var promises=selPlatforms.map(function(p){return genForPlatform(p);});
+  var results=await Promise.all(promises);
+  panel.innerHTML='';
+  results.forEach(function(r){if(r)panel.appendChild(r);});
+  btn.disabled=false;txt.textContent='✦ Generate Posts';
+}
+
+async function genForPlatform(p){
+  var cfg=PLAT_CFG[p];if(!cfg)return null;
+  var contentType=document.getElementById('content-type').value;
+  var contentLabel=document.getElementById('content-type').options[document.getElementById('content-type').selectedIndex].text;
+  var topic=document.getElementById('topic-inp').value.trim();
+  var hashtags=document.getElementById('opt-hashtags').checked;
+  var emoji=document.getElementById('opt-emoji').checked;
+  var cta=document.getElementById('opt-cta').checked;
+  var prompt='You are a world-class social media strategist for Belight Nexus AI — a professional AI agent company founded by Idris Adeyinka Aderemi (adeyinka846@gmail.com) in Nigeria. Belight Nexus AI helps businesses solve operational problems using AI agents. "The AI Workforce for Modern Businesses."\n\nPLATFORM: '+cfg.name+'\nAUDIENCE: '+cfg.audience+'\nSTYLE: '+cfg.style+'\nCHARACTER LIMIT: '+cfg.limitLbl+'\nCONTENT TYPE: '+contentLabel+'\nTONE: '+selTone+'\n'+(topic?'CONTEXT: '+topic+'\n':'')+(hashtags?'Include relevant hashtags.\n':'No hashtags.\n')+(emoji?'Use emojis appropriately.\n':'No emojis.\n')+(cta?'Include CTA (belightnexusai.netlify.app or adeyinka846@gmail.com).\n':'No explicit CTA.\n')+'\nWrite ONE complete ready-to-post piece of content for '+cfg.name+'. Make it specific and authentic — not generic AI content. Reflect Belight Nexus AI\'s voice and mission.\n\nRespond ONLY with JSON (no markdown):\n{"post":"full post text ready to copy-paste","hashtags":"hashtags on separate line if applicable, else empty","tip":"one specific posting tip for '+cfg.name+'","best_time":"best time to post on '+cfg.name+'"}';
+  try{
+    var result=await belightAI([{role:'user',content:prompt}],null,700);
+    if(result.error){
+      var errPost='Could not generate content. '+result.message;
+      if(result.error==='setup') errPost='⚙️ Add QWEN_API_KEY to Netlify Environment Variables to enable AI content generation. Get it FREE at dashscope.aliyun.com';
+      return buildPostCard(p,{post:errPost,hashtags:'',tip:'Set up your API key to generate real posts.',best_time:'Weekday mornings'},cfg);
+    }
+    var parsed={};
+    try{parsed=JSON.parse((result.text||'{}').replace(/```json|```/g,'').trim());}
+    catch(e){parsed={post:result.text||'',hashtags:'',tip:'',best_time:'Weekday mornings'};}
+    return buildPostCard(p,parsed,cfg);
+  }catch(e){return buildPostCard(p,{post:'Connection error. Check your API key in Netlify environment variables.',hashtags:'',tip:'',best_time:''},cfg);}
+}
+
+function buildPostCard(p,data,cfg){
+  var fullText=(data.post||'')+(data.hashtags?'\n\n'+data.hashtags:'');
+  var charCount=fullText.length;
+  var over=charCount>cfg.limit&&cfg.limit<5000;
+  var postId='post_'+p+'_'+Date.now();
+  var card=document.createElement('div');card.className='post-card';
+  card.innerHTML=
+    '<div class="post-card-hd"><div class="post-plat"><div class="post-plat-badge" style="background:'+cfg.color+'20;color:'+cfg.color+'">'+cfg.icon+'</div>'+cfg.name+'</div>'+
+    '<div class="post-meta">'+cfg.limitLbl+' · Best: '+esc(data.best_time||'Weekday mornings')+'</div></div>'+
+    '<div class="post-body"><div class="post-text">'+esc(data.post||'')+'</div>'+(data.hashtags?'<div class="post-tags">'+esc(data.hashtags)+'</div>':'')+'</div>'+
+    '<div class="post-actions">'+
+    '<button class="btn-copy" onclick="copyPost(this,\''+esc2(fullText)+'\')">Copy Post</button>'+
+    '<button class="btn-save-post" onclick="savePost(this,\''+p+'\',\''+esc2(fullText)+'\')">Save Post</button>'+
+    '<div class="post-char'+(over?' over':'')+'">'+charCount+(cfg.limit<5000?' / '+cfg.limit:'')+'</div></div>'+
+    (data.tip?'<div class="post-tip"><strong>Pro tip:</strong> '+esc(data.tip)+'</div>':'');
+  return card;
+}
+
+function copyPost(btn,text){
+  var decoded=text.replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\\n/g,'\n');
+  navigator.clipboard.writeText(decoded).catch(function(){var ta=document.createElement('textarea');ta.value=decoded;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);});
+  btn.textContent='Copied ✓';btn.classList.add('copied');
+  setTimeout(function(){btn.textContent='Copy Post';btn.classList.remove('copied');},2500);
+  NEXUS.toast('Post copied!','success');
+}
+
+function savePost(btn,p,text){
+  var decoded=text.replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\\n/g,'\n');
+  savedPosts.unshift({id:Date.now(),platform:p,text:decoded,savedAt:Date.now()});
+  try{localStorage.setItem('bl_saved_posts',JSON.stringify(savedPosts));}catch(e){}
+  btn.textContent='Saved ✓';btn.classList.add('saved');
+  NEXUS.toast('Post saved!','success');
+}
+
+function renderSaved(){
+  var list=document.getElementById('saved-list');
+  if(!savedPosts.length){list.innerHTML='<div style="background:var(--sf);border:1px solid var(--br);padding:40px;text-align:center;font-size:13px;color:var(--mu2)">No saved posts yet.</div>';return;}
+  list.innerHTML='';
+  savedPosts.forEach(function(post,i){
+    var cfg=PLAT_CFG[post.platform]||{name:post.platform,icon:'📝',color:'#F5C842',limit:9999};
+    var card=document.createElement('div');card.className='post-card';
+    card.innerHTML='<div class="post-card-hd"><div class="post-plat"><div class="post-plat-badge" style="background:'+cfg.color+'20;color:'+cfg.color+'">'+cfg.icon+'</div>'+cfg.name+'</div><div class="post-meta">'+new Date(post.savedAt).toLocaleDateString('en',{month:'short',day:'numeric'})+'</div></div>'+
+    '<div class="post-body"><div class="post-text">'+esc(post.text)+'</div></div>'+
+    '<div class="post-actions"><button class="btn-copy" onclick="copyPost(this,\''+esc2(post.text)+'\')">Copy</button>'+
+    '<button class="btn-save-post" onclick="deletePost('+i+',this)" style="color:var(--er)">Delete</button></div>';
+    list.appendChild(card);
+  });
+}
+
+function deletePost(i,btn){savedPosts.splice(i,1);try{localStorage.setItem('bl_saved_posts',JSON.stringify(savedPosts));}catch(e){}renderSaved();}
+
+// OUTREACH
+var STAGES=['Identified','Contacted','Replied','Meeting','Won'];
+function addLead(){
+  var name=document.getElementById('l-name').value.trim();
+  var co=document.getElementById('l-co').value.trim();
+  if(!name||!co){NEXUS.toast('Please enter name and company.','warning');return;}
+  var lead={id:Date.now(),name,company:co,email:document.getElementById('l-email').value.trim(),platform:document.getElementById('l-plat').value,problem:document.getElementById('l-problem').value.trim(),stage:0,addedAt:Date.now()};
+  leads.unshift(lead);saveLeads();
+  document.getElementById('l-name').value='';document.getElementById('l-co').value='';document.getElementById('l-email').value='';document.getElementById('l-problem').value='';
+  renderPipeline();NEXUS.toast('Lead added — '+name+' at '+co,'success');
+}
+function saveLeads(){try{localStorage.setItem('bl_leads',JSON.stringify(leads));}catch(e){}}
+function moveLead(id,dir){var l=leads.find(function(x){return x.id===id;});if(!l)return;l.stage=Math.max(0,Math.min(4,l.stage+dir));saveLeads();renderPipeline();NEXUS.toast(l.name+' → '+STAGES[l.stage],'info');}
+function deleteLead(id){leads=leads.filter(function(l){return l.id!==id;});saveLeads();renderPipeline();}
+function renderPipeline(){
+  for(var s=0;s<5;s++){
+    var col=document.getElementById('col-'+s);var cnt=document.getElementById('cnt-'+s);
+    if(!col)continue;
+    var inStage=leads.filter(function(l){return l.stage===s;});
+    cnt.textContent=inStage.length;col.innerHTML='';
+    inStage.forEach(function(lead){
+      var card=document.createElement('div');card.className='lead-card';
+      card.innerHTML='<div class="lc-name">'+esc(lead.name)+'</div><div class="lc-co">'+esc(lead.company)+'</div><div class="lc-plat">via '+esc(lead.platform)+'</div>'+
+      (lead.problem?'<div class="lc-plat" style="margin-top:2px">'+esc(lead.problem.substring(0,40))+'...</div>':'')+
+      '<div class="lc-btns">'+
+      (lead.stage>0?'<button class="lc-btn ghost" onclick="moveLead('+lead.id+',-1)">←</button>':'')+
+      (lead.stage<4?'<button class="lc-btn" onclick="moveLead('+lead.id+',1)">→</button>':'')+
+      (lead.email?'<a href="mailto:'+esc(lead.email)+'?subject=Belight Nexus AI — Solving '+esc(lead.company)+\'s AI challenge" style="font-family:\'Space Mono\',monospace;font-size:8px;color:var(--gold);padding:2px 6px;border:1px solid rgba(245,200,66,.3)">✉</a>':'')+
+      '<button class="lc-btn del" onclick="deleteLead('+lead.id+')" style="margin-left:auto">✕</button></div>';
+      col.appendChild(card);
+    });
+  }
+  var ts={total:leads.length,contacted:0,replied:0,meeting:0,won:0};
+  leads.forEach(function(l){if(l.stage>=1)ts.contacted++;if(l.stage>=2)ts.replied++;if(l.stage>=3)ts.meeting++;if(l.stage>=4)ts.won++;});
+  ['total','contacted','replied','meeting','won'].forEach(function(k){var el=document.getElementById('ts-'+k);if(el)el.textContent=ts[k];});
+}
+
+function esc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function esc2(s){if(!s)return'';return String(s).replace(/'/g,'&#39;').replace(/"/g,'&quot;').replace(/\n/g,'\\n');}
+renderPipeline();
+</script>
+</body>
+</html>

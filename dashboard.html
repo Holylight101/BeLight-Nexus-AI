@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard — Belight Nexus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="nexus.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{background:#070707;color:#E8E4D9;font-family:'Syne',-apple-system,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;padding-top:60px;}
+:root{--gold:#F5C842;--gd:#C9A227;--gg:rgba(245,200,66,.1);--gg2:rgba(245,200,66,.05);--black:#070707;--deep:#0C0C10;--sf:#13131A;--sf2:#1A1A24;--br:rgba(245,200,66,.13);--br2:rgba(245,200,66,.32);--text:#E8E4D9;--mu:#6A6660;--mu2:#9A9690;--ok:#4ADE80;--er:#F87171;--bl:#60A5FA;--wa:#FBBF24;--pu:#A78BFA;}
+.dash{display:flex;min-height:calc(100vh - 60px);}
+.sidebar{width:220px;background:var(--deep);border-right:1px solid var(--br);padding:20px 0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;flex-shrink:0;}
+.main{flex:1;overflow-y:auto;padding:28px;background:var(--black);}
+.sb-sec{margin-bottom:24px;}
+.sb-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);padding:0 18px;margin-bottom:6px;}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 18px;font-size:12px;color:var(--mu2);cursor:pointer;transition:all .2s;border-left:2px solid transparent;text-decoration:none;}
+.sb-item:hover{color:var(--text);background:var(--gg2);}
+.sb-item.active{color:var(--gold);border-left-color:var(--gold);background:var(--gg);}
+.sb-item .si{font-size:13px;width:16px;text-align:center;flex-shrink:0;}
+.sb-badge{margin-left:auto;background:var(--gold);color:var(--black);font-family:'Space Mono',monospace;font-size:7px;font-weight:700;padding:2px 5px;}
+.sb-div{height:1px;background:var(--br);margin:12px 18px;}
+.sb-contact{margin:12px 14px;padding:12px;background:var(--sf);border:1px solid var(--br);}
+.sb-cl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:6px;}
+.sb-ce{font-size:11px;color:var(--gold);word-break:break-all;margin-bottom:8px;}
+.sb-cb{display:block;width:100%;background:var(--gold);color:var(--black);border:none;padding:8px;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;transition:opacity .2s;}
+.sb-cb:hover{opacity:.88;}
+.view{display:none;}
+.view.active{display:block;animation:vIn .3s ease;}
+@keyframes vIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.ph{margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;}
+.ph-ey{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.ph-title{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.5vw,36px);font-weight:300;color:var(--text);line-height:1.1;}
+.ph-title em{font-style:italic;color:var(--gold);}
+.ph-sub{font-size:12px;color:var(--mu2);margin-top:4px;line-height:1.6;}
+.ph-actions{display:flex;gap:8px;flex-shrink:0;}
+.btn-g{background:var(--gold);color:var(--black);border:none;padding:10px 22px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:opacity .2s;text-decoration:none;display:inline-block;}
+.btn-g:hover{opacity:.88;}
+.btn-gh{background:transparent;border:1px solid var(--br2);color:var(--gold);padding:10px 18px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+.btn-gh:hover{background:var(--gg);}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:20px;}
+.stat-card{background:var(--sf);border:1px solid var(--br);padding:20px 18px;transition:border-color .3s;position:relative;overflow:hidden;}
+.stat-card:hover{border-color:var(--br2);}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.stat-card:hover::before{transform:scaleX(1);}
+.sc-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:8px;}
+.sc-val{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:4px;}
+.sc-sub{font-size:11px;color:var(--mu2);}
+.sc-trend{font-family:'Space Mono',monospace;font-size:8px;margin-top:6px;}
+.ok{color:var(--ok);}.er{color:var(--er);}
+.ob-banner{background:linear-gradient(135deg,rgba(245,200,66,.12),rgba(245,200,66,.04));border:1px solid var(--br2);padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.ob-text h3{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.ob-text p{font-size:12px;color:var(--mu2);line-height:1.5;}
+.ob-steps{display:flex;gap:4px;flex-wrap:wrap;}
+.ob-step{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--br);color:var(--mu);transition:all .2s;}
+.ob-step.done{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:700;}
+.ob-step.next{border-color:var(--br2);color:var(--gold);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.card{background:var(--sf);border:1px solid var(--br);padding:22px;transition:border-color .3s;}
+.card:hover{border-color:var(--br2);}
+.card-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.card-title{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+.card-action{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);cursor:pointer;background:none;border:none;padding:0;transition:color .2s;text-decoration:none;}
+.card-action:hover{color:var(--gold);}
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px;}
+.qa-btn{background:var(--sf);border:1px solid var(--br);padding:14px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:10px;text-decoration:none;}
+.qa-btn:hover{border-color:var(--br2);background:var(--sf2);transform:translateY(-2px);}
+.qa-ico{font-size:18px;flex-shrink:0;}
+.qa-lbl{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.qa-hint{font-family:'Space Mono',monospace;font-size:8px;color:var(--mu);letter-spacing:.04em;}
+.ag-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.ag-mini{background:var(--sf2);border:1px solid var(--br);padding:12px;cursor:pointer;transition:all .2s;text-decoration:none;display:block;}
+.ag-mini:hover{border-color:var(--br2);transform:translateY(-2px);}
+.am-icon{font-size:20px;margin-bottom:7px;}
+.am-name{font-size:11px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.am-status{font-family:'Space Mono',monospace;font-size:8px;color:var(--ok);letter-spacing:.06em;}
+.act-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--br);}
+.act-item:last-child{border-bottom:none;}
+.act-ico{width:28px;height:28px;background:var(--sf2);border:1px solid var(--br);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.act-body{flex:1;}
+.act-text{font-size:12px;color:var(--text);line-height:1.5;margin-bottom:2px;}
+.act-text strong{color:var(--gold);}
+.act-time{font-family:'Space Mono',monospace;font-size:8px;color:var(--mu);}
+.next-steps{display:flex;gap:2px;flex-wrap:wrap;margin-top:0;}
+.ns-item{flex:1;min-width:130px;background:var(--sf2);border:1px solid var(--br);padding:16px;}
+.ns-num{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.ns-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.ns-desc{font-size:11px;color:var(--mu2);}
+.goal-board{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.goal-col{background:var(--sf);border:1px solid var(--br);}
+.goal-col-hd{padding:10px 14px;border-bottom:1px solid var(--br);font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.gcnt{background:var(--gold);color:var(--black);font-size:7px;font-weight:700;padding:1px 5px;}
+.goal-items{padding:8px;display:flex;flex-direction:column;gap:6px;min-height:80px;}
+.goal-item{background:var(--sf2);border:1px solid var(--br);padding:10px;cursor:pointer;transition:border-color .2s;}
+.goal-item:hover{border-color:var(--br2);}
+.gi-title{font-size:11px;font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.4;}
+.gi-meta{font-family:'Space Mono',monospace;font-size:7px;color:var(--mu);letter-spacing:.04em;}
+.gi-prio{display:inline-block;font-family:'Space Mono',monospace;font-size:6px;letter-spacing:.1em;text-transform:uppercase;padding:2px 5px;margin-top:5px;}
+.ph_{border:1px solid var(--gold);color:var(--gold);}
+.pm_{border:1px solid var(--bl);color:var(--bl);}
+.pl_{border:1px solid var(--mu);color:var(--mu);}
+.pd_{border:1px solid var(--ok);color:var(--ok);}
+.msg-wrap{background:var(--sf2);border:1px solid var(--br);padding:18px;}
+.msg-to{font-size:12px;color:var(--mu2);padding:8px 0;border-bottom:1px solid var(--br);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.msg-to strong{color:var(--gold);}
+.msg-ta{width:100%;background:transparent;border:none;color:var(--text);font-family:'Syne',sans-serif;font-size:13px;outline:none;resize:none;min-height:100px;line-height:1.7;}
+.msg-ta::placeholder{color:var(--mu);}
+.msg-ft{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--br);}
+.msg-hint{font-size:11px;color:var(--mu);}
+.msg-ok{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);color:var(--ok);font-size:12px;padding:10px;margin-top:10px;display:none;}
+.msg-ok.show{display:block;}
+.pf-form{background:var(--sf);border:1px solid var(--br);padding:28px;}
+.pf-sec{margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid var(--br);}
+.pf-sec:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.pf-sec-title{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.pf-field{display:flex;flex-direction:column;gap:5px;}
+.pf-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);}
+.pf-inp{background:var(--sf2);border:1px solid var(--br);color:var(--text);font-family:'Syne',sans-serif;font-size:13px;padding:10px 13px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.pf-inp:focus{border-color:var(--br2);}
+.pf-inp:read-only{opacity:.5;cursor:not-allowed;}
+.pf-saved{font-size:12px;color:var(--ok);display:none;margin-top:8px;}
+.pf-saved.show{display:block;}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.plan-card{background:var(--sf2);border:1px solid var(--br);padding:16px;cursor:pointer;transition:all .2s;text-align:center;}
+.plan-card.current{border-color:var(--gold);background:var(--gg);}
+.plan-name{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu2);margin-bottom:6px;}
+.plan-price{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold);margin-bottom:4px;}
+.plan-desc{font-size:11px;color:var(--mu2);}
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:400;background:rgba(7,7,7,.97);border-top:1px solid var(--br);padding:8px 0;backdrop-filter:blur(10px);}
+.bnav-items{display:flex;justify-content:space-around;}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;cursor:pointer;text-decoration:none;color:var(--mu);transition:color .2s;}
+.bn-item.active,.bn-item:hover{color:var(--gold);}
+.bn-ico{font-size:18px;}
+.bn-lbl{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.08em;text-transform:uppercase;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--br);}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+@media(max-width:900px){.sidebar{display:none;}.main{padding:16px;}.stat-grid{grid-template-columns:1fr 1fr;}.g2{grid-template-columns:1fr;}.qa-grid{grid-template-columns:1fr 1fr;}.ag-mini-grid{grid-template-columns:1fr 1fr;}.goal-board{grid-template-columns:1fr;}.pf-grid,.plan-grid{grid-template-columns:1fr;}.bnav{display:block;}.ph{flex-direction:column;align-items:flex-start;}}
+@media(max-width:480px){.stat-grid{grid-template-columns:1fr;}.qa-grid{grid-template-columns:1fr;}.ph-actions{flex-wrap:wrap;}}
+</style>
+</head>
+<body>
+<nav class="bnav" role="navigation" aria-label="Mobile navigation">
+  <div class="bnav-items">
+    <a class="bn-item active" href="dashboard.html"><div class="bn-ico">◈</div><div class="bn-lbl">Home</div></a>
+    <a class="bn-item" href="agents.html"><div class="bn-ico">🤖</div><div class="bn-lbl">Agents</div></a>
+    <a class="bn-item" href="agent.html"><div class="bn-ico">💬</div><div class="bn-lbl">Chat</div></a>
+    <a class="bn-item" href="audit.html"><div class="bn-ico">✦</div><div class="bn-lbl">Audit</div></a>
+    <a class="bn-item" href="social.html" id="bn-growth" style="display:none"><div class="bn-ico">📣</div><div class="bn-lbl">Growth</div></a>
+    <div class="bn-item" onclick="NEXUS.openFB()"><div class="bn-ico">❓</div><div class="bn-lbl">Help</div></div>
+  </div>
+</nav>
+
+<div class="dash">
+  <aside class="sidebar" role="navigation" aria-label="Dashboard navigation">
+    <div class="sb-sec">
+      <div class="sb-lbl">Platform</div>
+      <div class="sb-item active" onclick="showV('overview')" tabindex="0"><span class="si">◈</span>Overview</div>
+      <a href="agents.html" class="sb-item"><span class="si">🤖</span>AI Agents<span class="sb-badge">13</span></a>
+      <a href="agent.html" class="sb-item"><span class="si">💬</span>Agent Chat</a>
+      <a href="audit.html" class="sb-item"><span class="si">✦</span>AI Audit</a>
+    </div>
+    <div class="sb-div"></div>
+    <div class="sb-sec">
+      <div class="sb-lbl">My Account</div>
+      <div class="sb-item" onclick="showV('goals')" tabindex="0"><span class="si">◎</span>Goals Board</div>
+      <div class="sb-item" onclick="showV('message')" tabindex="0"><span class="si">✉</span>Message Idris</div>
+      <div class="sb-item" onclick="showV('profile')" tabindex="0"><span class="si">👤</span>Profile</div>
+    </div>
+    <div class="sb-div"></div>
+    <div class="sb-sec" id="sb-founder" style="display:none">
+      <div class="sb-lbl">Founder Only</div>
+      <a href="social.html" class="sb-item"><span class="si">📣</span>Growth Engine</a>
+      <a href="marketing.html" class="sb-item"><span class="si">🌐</span>Public Site</a>
+    </div>
+    <div class="sb-div" id="sb-founder-div" style="display:none"></div>
+    <div class="sb-sec">
+      <div class="sb-lbl">Support</div>
+      <div class="sb-contact">
+        <div class="sb-cl">Direct Contact</div>
+        <div class="sb-ce">adeyinka846@gmail.com</div>
+        <a href="mailto:adeyinka846@gmail.com?subject=Belight Nexus Support" class="sb-cb">Email Idris →</a>
+      </div>
+    </div>
+    <div class="sb-div"></div>
+    <div class="sb-sec">
+      <a href="marketing.html" class="sb-item"><span class="si">🌐</span>Public Site</a>
+      <div class="sb-item" onclick="NEXUS.logout()"><span class="si">←</span>Sign Out</div>
+    </div>
+  </aside>
+
+  <main class="main" role="main">
+
+    <!-- OVERVIEW -->
+    <div class="view active" id="v-overview">
+      <div class="ph">
+        <div>
+          <div class="ph-ey">◈ Belight Nexus AI</div>
+          <h1 class="ph-title" id="greeting">Good <em>day</em>, there.</h1>
+          <p class="ph-sub" id="greeting-sub">Your AI command center. Everything in one place.</p>
+        </div>
+        <div class="ph-actions">
+          <a href="audit.html" class="btn-g">✦ Free AI Audit</a>
+          <a href="agents.html" class="btn-gh">AI Agents →</a>
+        </div>
+      </div>
+      <div class="ob-banner" id="ob-banner">
+        <div class="ob-text"><h3>Complete your setup — 3 steps to full access</h3><p>Finish onboarding to unlock your full Belight Nexus experience.</p></div>
+        <div class="ob-steps">
+          <div class="ob-step done">✓ Account Created</div>
+          <div class="ob-step next" id="ob-audit">→ AI Audit</div>
+          <div class="ob-step" id="ob-call">Strategy Call</div>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="sc-lbl">Plan</div><div class="sc-val" id="sc-plan" style="font-size:20px;margin-top:4px">Free</div><div class="sc-sub">Current tier</div><div class="sc-trend ok">✓ Active</div></div>
+        <div class="stat-card"><div class="sc-lbl">AI Agents</div><div class="sc-val">13</div><div class="sc-sub">Available agents</div><div class="sc-trend ok">↑ All online</div></div>
+        <div class="stat-card"><div class="sc-lbl">AI Audits</div><div class="sc-val" id="sc-audits">0</div><div class="sc-sub">Blueprints generated</div><div class="sc-trend" id="sc-audit-trend" style="color:var(--mu)">Start your first →</div></div>
+        <div class="stat-card"><div class="sc-lbl">Days with Nexus</div><div class="sc-val" id="sc-days">1</div><div class="sc-sub">Member since <span id="sc-since">today</span></div><div class="sc-trend ok">Welcome ✦</div></div>
+      </div>
+      <div class="qa-grid">
+        <a href="audit.html" class="qa-btn"><div class="qa-ico">✦</div><div><div class="qa-lbl">AI Business Audit</div><div class="qa-hint">3 min · Free blueprint</div></div></a>
+        <a href="agents.html" class="qa-btn"><div class="qa-ico">🤖</div><div><div class="qa-lbl">Browse AI Agents</div><div class="qa-hint">13 specialists ready</div></div></a>
+        <a href="agent.html" class="qa-btn"><div class="qa-ico">💬</div><div><div class="qa-lbl">Chat with Agent</div><div class="qa-hint">Solve any problem now</div></div></a>
+        <div class="qa-btn" onclick="showV('message')"><div class="qa-ico">✉</div><div><div class="qa-lbl">Message Idris</div><div class="qa-hint">Direct founder contact</div></div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><div class="card-title">AI Agents — Online</div><a href="agents.html" class="card-action">View All 13 →</a></div>
+          <div class="ag-mini-grid">
+            <a href="agents.html" class="ag-mini"><div class="am-icon">💬</div><div class="am-name">Support AI</div><div class="am-status">● Online</div></a>
+            <a href="agents.html" class="ag-mini"><div class="am-icon">📈</div><div class="am-name">Sales AI</div><div class="am-status">● Online</div></a>
+            <a href="agents.html" class="ag-mini"><div class="am-icon">📢</div><div class="am-name">Marketing AI</div><div class="am-status">● Online</div></a>
+            <a href="agents.html" class="ag-mini"><div class="am-icon">👥</div><div class="am-name">HR AI</div><div class="am-status">● Online</div></a>
+            <a href="agents.html" class="ag-mini"><div class="am-icon">📊</div><div class="am-name">Analytics AI</div><div class="am-status">● Online</div></a>
+            <a href="agents.html" class="ag-mini"><div class="am-icon">💰</div><div class="am-name">Finance AI</div><div class="am-status">● Online</div></a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Activity Feed</div></div>
+          <div id="activity-feed">
+            <div class="act-item"><div class="act-ico">✦</div><div class="act-body"><div class="act-text">Welcome to <strong>Belight Nexus AI!</strong> Your command center is ready.</div><div class="act-time">Just now</div></div></div>
+            <div class="act-item"><div class="act-ico">🤖</div><div class="act-body"><div class="act-text"><strong>13 AI Agents</strong> are online and ready to solve business problems.</div><div class="act-time">Available 24/7</div></div></div>
+            <div class="act-item"><div class="act-ico">✦</div><div class="act-body"><div class="act-text">Complete your <strong>Free AI Audit</strong> to get a custom blueprint.</div><div class="act-time">Recommended</div></div></div>
+            <div class="act-item"><div class="act-ico">🔒</div><div class="act-body"><div class="act-text">Your account is <strong>cloud-secured</strong> — works on all devices.</div><div class="act-time">Always active</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Your Path to AI-Powered Business</div></div>
+        <div class="next-steps">
+          <div class="ns-item"><div class="ns-num">Step 1</div><div class="ns-title">Complete AI Audit</div><div class="ns-desc">Get your custom blueprint in 3 minutes.</div></div>
+          <div class="ns-item"><div class="ns-num">Step 2</div><div class="ns-title">Deploy an AI Agent</div><div class="ns-desc">Choose from 13 specialists for your need.</div></div>
+          <div class="ns-item"><div class="ns-num">Step 3</div><div class="ns-title">Book Strategy Call</div><div class="ns-desc">Email adeyinka846@gmail.com to schedule.</div></div>
+          <div class="ns-item"><div class="ns-num">Step 4</div><div class="ns-title">AI Goes Live</div><div class="ns-desc">Results in weeks, not months.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOALS -->
+    <div class="view" id="v-goals">
+      <div class="ph"><div><div class="ph-ey">◎ Goals</div><h1 class="ph-title">Your <em>Goals Board</em></h1><p class="ph-sub">AI-powered goal tracking tailored to your business.</p></div></div>
+      <div id="goals-board"></div>
+    </div>
+
+    <!-- MESSAGE -->
+    <div class="view" id="v-message">
+      <div class="ph"><div><div class="ph-ey">✉ Contact</div><h1 class="ph-title">Message <em>Idris</em></h1><p class="ph-sub">Direct line to the founder. Every message personally read within 24 hours.</p></div></div>
+      <div style="background:linear-gradient(135deg,rgba(245,200,66,.1),rgba(245,200,66,.03));border:1px solid var(--br2);padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div><div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px">Need urgent response?</div><div style="font-size:12px;color:var(--mu2)">Email directly for fastest reply.</div></div>
+        <a href="mailto:adeyinka846@gmail.com" class="btn-g">Open Email App →</a>
+      </div>
+      <div class="msg-wrap">
+        <label style="font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);display:block;margin-bottom:10px">Your Message</label>
+        <div class="msg-to">To: <strong>Idris Aderemi — Belight Nexus AI</strong> · adeyinka846@gmail.com</div>
+        <textarea class="msg-ta" id="msg-body" placeholder="Hi Idris,&#10;&#10;I'd like to discuss...&#10;&#10;• My challenge: &#10;• What I need: &#10;• Best time to call:" rows="6"></textarea>
+        <div class="msg-ft">
+          <span class="msg-hint">Your name and email are included automatically.</span>
+          <button class="btn-g" onclick="sendMsg()">Send to Idris →</button>
+        </div>
+        <div class="msg-ok" id="msg-ok">✓ Ready to send! Click "Open Email App" above to send it. <br><br><a id="msg-mailto" href="#" style="color:var(--ok);font-weight:600" target="_blank">Open Email App →</a></div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="view" id="v-profile">
+      <div class="ph"><div><div class="ph-ey">👤 Account</div><h1 class="ph-title">Profile &amp; <em>Settings</em></h1><p class="ph-sub">Manage your account details and preferences.</p></div></div>
+      <div class="pf-form">
+        <div class="pf-sec">
+          <div class="pf-sec-title">Personal Information</div>
+          <div class="pf-grid">
+            <div class="pf-field"><label class="pf-lbl">Full Name</label><input class="pf-inp" id="pf-name" type="text" placeholder="Your full name"></div>
+            <div class="pf-field"><label class="pf-lbl">Email Address</label><input class="pf-inp" id="pf-email" type="email" readonly></div>
+            <div class="pf-field"><label class="pf-lbl">Company Name</label><input class="pf-inp" id="pf-company" type="text" placeholder="Your company"></div>
+            <div class="pf-field"><label class="pf-lbl">Role</label><input class="pf-inp" id="pf-role" type="text" readonly></div>
+          </div>
+          <div style="margin-top:16px;display:flex;align-items:center;gap:12px">
+            <button class="btn-g" onclick="saveProfile()">Save Changes</button>
+            <span class="pf-saved" id="pf-saved">✓ Profile updated!</span>
+          </div>
+        </div>
+        <div class="pf-sec">
+          <div class="pf-sec-title">Your Plan</div>
+          <div class="plan-grid">
+            <div class="plan-card current" id="plan-free"><div class="plan-name">Starter</div><div class="plan-price">Free</div><div class="plan-desc">Audit + Blueprint + Chat</div></div>
+            <div class="plan-card" id="plan-pro"><div class="plan-name">Professional</div><div class="plan-price">$500<span style="font-size:13px">/mo</span></div><div class="plan-desc">Full platform + 1 agent</div></div>
+            <div class="plan-card" id="plan-ent"><div class="plan-name">Enterprise</div><div class="plan-price">Custom</div><div class="plan-desc">Multiple agents + BelightOS</div></div>
+          </div>
+          <div style="margin-top:14px"><a href="mailto:adeyinka846@gmail.com?subject=Belight Nexus — Upgrade Plan" class="btn-gh">Upgrade Plan →</a></div>
+        </div>
+        <div class="pf-sec">
+          <div class="pf-sec-title">Security</div>
+          <div style="background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.2);padding:14px;display:flex;align-items:center;gap:10px">
+            <span style="font-size:18px">🔒</span>
+            <div><div style="font-size:13px;color:var(--ok);font-weight:600;margin-bottom:2px">Cloud Authentication Active</div><div style="font-size:11px;color:var(--mu2)">Secured with Supabase cloud auth. Works across all your devices.</div></div>
+          </div>
+        </div>
+        <div class="pf-sec">
+          <div class="pf-sec-title">Danger Zone</div>
+          <button onclick="NEXUS.logout()" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:var(--er);padding:10px 22px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer">Sign Out of All Devices</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+var user = NEXUS.requireAuth();
+if(user){
+  NEXUS.injectNav('dashboard');
+  if(NEXUS.isFounder(user)){
+    var sF=document.getElementById('sb-founder'),sFd=document.getElementById('sb-founder-div'),bG=document.getElementById('bn-growth');
+    if(sF)sF.style.display='';if(sFd)sFd.style.display='';if(bG)bG.style.display='';
+  }
+  var h=new Date().getHours();
+  var g=h<12?'morning':h<17?'afternoon':'evening';
+  var gEl=document.getElementById('greeting');
+  if(gEl)gEl.innerHTML='Good <em>'+g+'</em>, '+NEXUS.escH(user.name.split(' ')[0])+'.';
+  var sEl=document.getElementById('greeting-sub');
+  if(sEl)sEl.textContent='Your AI command center'+(user.company&&user.company!=='Independent'?' for '+user.company:'.')+' Everything in one place.';
+  var pEl=document.getElementById('sc-plan');
+  if(pEl)pEl.textContent=(user.plan||'free').charAt(0).toUpperCase()+(user.plan||'free').slice(1);
+  if(user.ts){var days=Math.max(1,Math.floor((Date.now()-user.ts)/86400000));var dEl=document.getElementById('sc-days');if(dEl)dEl.textContent=days;var sEl2=document.getElementById('sc-since');if(sEl2)sEl2.textContent=new Date(user.ts).toLocaleDateString('en',{month:'short',day:'numeric'});}
+  var audits=0;
+  try{var bps=JSON.parse(localStorage.getItem('bl_blueprints')||'[]');audits=bps.filter(function(b){return b.email===user.email;}).length;}catch(e){}
+  var aEl=document.getElementById('sc-audits');if(aEl)aEl.textContent=audits;
+  var atEl=document.getElementById('sc-audit-trend');if(atEl){atEl.textContent=audits>0?'↑ '+audits+' blueprint'+(audits>1?'s':''):'Start your first →';atEl.style.color=audits>0?'var(--ok)':'var(--mu)';}
+  if(audits>0){var oA=document.getElementById('ob-audit');if(oA){oA.className='ob-step done';oA.textContent='✓ AI Audit';}}
+  renderGoals();
+  var pfn=document.getElementById('pf-name');if(pfn)pfn.value=user.name||'';
+  var pfe=document.getElementById('pf-email');if(pfe)pfe.value=user.email||'';
+  var pfc=document.getElementById('pf-company');if(pfc)pfc.value=user.company||'';
+  var pfr=document.getElementById('pf-role');if(pfr)pfr.value=(user.role||'client').charAt(0).toUpperCase()+(user.role||'client').slice(1);
+  var planMap={free:'plan-free',starter:'plan-free',pro:'plan-pro',professional:'plan-pro',enterprise:'plan-ent'};
+  document.querySelectorAll('.plan-card').forEach(function(p){p.classList.remove('current');});
+  var planEl=document.getElementById(planMap[user.plan]||'plan-free');if(planEl)planEl.classList.add('current');
+  if(!localStorage.getItem('bl_welcomed')){
+    setTimeout(function(){NEXUS.toast('Welcome to Belight Nexus AI, '+user.name.split(' ')[0]+'! 🚀','success',4000);NEXUS.addNotif('Welcome!','Your AI command center is ready. Start with a free AI audit.','success');localStorage.setItem('bl_welcomed','1');},1000);
+  }
+}
+
+function showV(id){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
+  document.querySelectorAll('.sb-item').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById('v-'+id);if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderGoals(){
+  var wrap=document.getElementById('goals-board');if(!wrap)return;
+  var u=NEXUS.getLocal();var isF=NEXUS.isFounder(u);
+  if(isF){
+    wrap.innerHTML='<div class="goal-board">'+
+      '<div class="goal-col"><div class="goal-col-hd" style="color:var(--bl)">◇ In Progress <span class="gcnt">4</span></div><div class="goal-items">'+
+      '<div class="goal-item"><div class="gi-title">Launch Belight Nexus AI MVP</div><div class="gi-meta">Q2 2026</div><div class="gi-prio ph_">Urgent</div></div>'+
+      '<div class="goal-item"><div class="gi-title">Land First 3 Paying Clients</div><div class="gi-meta">This month</div><div class="gi-prio ph_">Urgent</div></div>'+
+      '<div class="goal-item"><div class="gi-title">BelightOS Core Architecture</div><div class="gi-meta">Q3 2026</div><div class="gi-prio ph_">High</div></div>'+
+      '<div class="goal-item"><div class="gi-title">Social Media — 30 Days Consistent</div><div class="gi-meta">All 6 platforms</div><div class="gi-prio pm_">Medium</div></div>'+
+      '</div></div>'+
+      '<div class="goal-col"><div class="goal-col-hd" style="color:var(--gold)">◈ Up Next <span class="gcnt">3</span></div><div class="goal-items">'+
+      '<div class="goal-item"><div class="gi-title">Seed Funding Pitch Deck</div><div class="gi-meta">Phase 2</div><div class="gi-prio pm_">Medium</div></div>'+
+      '<div class="goal-item"><div class="gi-title">10+ Active Clients</div><div class="gi-meta">Q4 2026</div><div class="gi-prio ph_">High</div></div>'+
+      '<div class="goal-item"><div class="gi-title">Belight Solve Enterprise Product</div><div class="gi-meta">Phase 2</div><div class="gi-prio pm_">Medium</div></div>'+
+      '</div></div>'+
+      '<div class="goal-col"><div class="goal-col-hd" style="color:var(--ok)">✓ Done <span class="gcnt">4</span></div><div class="goal-items">'+
+      '<div class="goal-item" style="opacity:.6"><div class="gi-title">Platform Built & Deployed</div><div class="gi-meta">✓ Live on Netlify</div><div class="gi-prio pd_">Done</div></div>'+
+      '<div class="goal-item" style="opacity:.6"><div class="gi-title">Cloud Auth Active</div><div class="gi-meta">✓ Cross-device</div><div class="gi-prio pd_">Done</div></div>'+
+      '<div class="goal-item" style="opacity:.6"><div class="gi-title">Company Vision & Brand</div><div class="gi-meta">✓ Complete</div><div class="gi-prio pd_">Done</div></div>'+
+      '<div class="goal-item" style="opacity:.6"><div class="gi-title">Supabase + Linear Connected</div><div class="gi-meta">✓ Complete</div><div class="gi-prio pd_">Done</div></div>'+
+      '</div></div></div>';
+  } else {
+    var name=u?u.name.split(' ')[0]:'You';var company=u?u.company:'Your Company';
+    wrap.innerHTML='<div class="goal-board">'+
+      '<div class="goal-col"><div class="goal-col-hd" style="color:var(--bl)">◇ Next Steps <span class="gcnt">3</span></div><div class="goal-items">'+
+      '<div class="goal-item"><div class="gi-title">Complete Free AI Audit</div><div class="gi-meta">3 minutes · Custom blueprint</div><div class="gi-prio ph_">Start Here</div></div>'+
+      '<div class="goal-item"><div class="gi-title">Book Strategy Call</div><div class="gi-meta">adeyinka846@gmail.com</div><div class="gi-prio ph_">High</div></div>'+
+      '<div class="goal-item"><div class="gi-title">Try Belight Agent Chat</div><div class="gi-meta">Solve your biggest problem</div><div class="gi-prio pm_">Medium</div></div>'+
+      '</div></div>'+
+      '<div class="goal-col"><div class="goal-col-hd" style="color:var(--gold)">◈ After Audit <span class="gcnt">2</span></div><div class="goal-items">'+
+      '<div class="goal-item"><div class="gi-title">Review AI Blueprint</div><div class="gi-meta">Built for '+NEXUS.escH(company)+'</div><div class="gi-prio pm_">Medium</div></div>'+
+      '<div class="goal-item"><div class="gi-title">Choose Belight Plan</div><div class="gi-meta">Free → $500/mo → Enterprise</div><div class="gi-prio pl_">Low</div></div>'+
+      '</div></div>'+
+      '<div class="goal-col"><div class="goal-col-hd" style="color:var(--ok)">✓ Done <span class="gcnt">1</span></div><div class="goal-items">'+
+      '<div class="goal-item" style="opacity:.6"><div class="gi-title">Created Belight Account</div><div class="gi-meta">✓ Welcome, '+NEXUS.escH(name)+'!</div><div class="gi-prio pd_">Done</div></div>'+
+      '</div></div></div>';
+  }
+}
+
+function sendMsg(){
+  var body=document.getElementById('msg-body').value.trim();
+  if(!body){NEXUS.toast('Please write your message first.','warning');return;}
+  var u=NEXUS.getLocal();
+  var subject='Belight Nexus — Message from '+(u?u.name+' ('+u.company+')':'Client');
+  var full='From: '+(u?u.name+' · '+u.email+' · '+u.company:'')+'\n\n'+body;
+  var href='mailto:adeyinka846@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(full);
+  document.getElementById('msg-mailto').href=href;
+  document.getElementById('msg-ok').classList.add('show');
+  NEXUS.toast('Message ready — click "Open Email App" to send!','success');
+}
+
+async function saveProfile(){
+  var name=document.getElementById('pf-name').value.trim();
+  var company=document.getElementById('pf-company').value.trim();
+  if(!name){NEXUS.toast('Please enter your name.','warning');return;}
+  var u=NEXUS.getLocal();u.name=name;u.company=company||u.company;NEXUS.saveLocal(u);
+  var el=document.getElementById('pf-saved');if(el){el.classList.add('show');setTimeout(function(){el.classList.remove('show');},3000);}
+  NEXUS.toast('Profile updated!','success');
+}
+
+document.querySelectorAll('.sb-item[tabindex]').forEach(function(el){
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();this.click();}});
+});
+</script>
+</body>
+</html>
